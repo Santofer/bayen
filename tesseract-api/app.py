@@ -161,8 +161,9 @@ def _claude_chat(messages, max_tokens, timeout):
         )
     except anthropic.APIStatusError as e:
         app.logger.warning(f'Claude HTTP {e.status_code}: {str(e)[:300]}')
-        if e.status_code not in (400, 413, 422):
-            _mark_ai_unavailable()
+        if e.status_code in (400, 413, 422):
+            raise _NoRetry()
+        _mark_ai_unavailable()
         return None
     except anthropic.APIConnectionError as e:
         app.logger.warning(f'Claude error: {e}')
@@ -180,6 +181,10 @@ def _claude_chat(messages, max_tokens, timeout):
     except json.JSONDecodeError as e:
         app.logger.warning(f'Claude JSON: {e}')
         return None
+
+
+class _NoRetry(Exception):
+    """Échec propre à CETTE entrée (requête refusée, réponse coupée) : relancer ne sert à rien."""
 
 
 def _ai_chat(messages, max_tokens=800, timeout=60, temperature=0.2, repetition_penalty=None):
@@ -216,14 +221,19 @@ def _ai_chat(messages, max_tokens=800, timeout=60, temperature=0.2, repetition_p
         )
         if resp.status_code != 200:
             app.logger.warning(f'AI HTTP {resp.status_code}: {resp.text[:300]}')
-            # 400/413/422 = requête refusée pour CETTE entrée ; le reste = panne
-            if resp.status_code not in (400, 413, 422):
-                _mark_ai_unavailable()
+            # 400/413/422 = requête refusée pour CETTE entrée (ex. contexte dépassé) ; le reste = panne
+            if resp.status_code in (400, 413, 422):
+                raise _NoRetry()
+            _mark_ai_unavailable()
             return None
         data = resp.json()
         usage = data.get('usage') or {}
         _log_usage(usage.get('prompt_tokens'), usage.get('completion_tokens'),
                    sum(1 for m in messages if isinstance(m['content'], list) for p in m['content'] if p.get('type') == 'image_url'))
+        if data['choices'][0].get('finish_reason') == 'length':
+            # sortie coupée à max_tokens (ou contexte plein) : le même prompt sera coupé pareil
+            app.logger.warning(f"AI finish_reason=length (max_tokens={max_tokens}, usage={usage})")
+            raise _NoRetry()
         return _parse_json(data['choices'][0]['message']['content'])
     except requests.exceptions.RequestException as e:
         app.logger.warning(f'AI error: {e}')
@@ -235,9 +245,12 @@ def _ai_chat(messages, max_tokens=800, timeout=60, temperature=0.2, repetition_p
 
 
 def _ai_chat_retry(messages, retries=2, **kw):
-    """_ai_chat avec relances bornées (retries + 1 tentatives)."""
+    """_ai_chat avec relances bornées (retries + 1 tentatives) ; pas de relance sur 4xx ni sortie coupée."""
     for attempt in range(retries + 1):
-        result = _ai_chat(messages, **kw)
+        try:
+            result = _ai_chat(messages, **kw)
+        except _NoRetry:
+            return None
         if result is not None:
             return result
         if attempt < retries:
@@ -761,7 +774,7 @@ def translate_ingredients_batch():
                     continue
                 pc = i.get('percent')
                 parts.append(nm + (f' ({pc}%)' if pc is not None else ''))
-            src = ' | '.join(parts)
+            src = ' | '.join(parts)[:1500]  # comme ingredients_text : borne la taille du prompt
         else:
             src = (p.get('ingredients_text') or '').strip()[:800]
         lines.append(f"- id={p.get('id')} :: {src}")
