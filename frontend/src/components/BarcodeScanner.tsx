@@ -42,6 +42,17 @@ function hasNativeBarcodeDetector(): boolean {
   return typeof globalThis !== 'undefined' && 'BarcodeDetector' in globalThis
 }
 
+// App iOS (Capacitor) : le pont natif est injecté dans la page ; scanner natif plutôt que la caméra web
+interface CapacitorBridge {
+  isNativePlatform?: () => boolean
+  nativePromise?: (plugin: string, method: string, options?: object) => Promise<unknown>
+}
+function nativeApp(): CapacitorBridge | null {
+  if (typeof window === 'undefined') return null
+  const cap = (window as unknown as { Capacitor?: CapacitorBridge }).Capacitor
+  return cap?.isNativePlatform?.() && cap.nativePromise ? cap : null
+}
+
 // Lampe torche : contrainte MediaStream non standard (Chrome Android), absente des types DOM
 type TorchCapabilities = MediaTrackCapabilities & { torch?: boolean }
 
@@ -96,8 +107,31 @@ export default function BarcodeScanner({ onScan, onError, disabled = false, clas
     [vibrate]
   )
 
+  // App iOS : scanner natif plein écran (plus rapide et plus fiable que la caméra web).
+  // Relancé à chaque fermeture de la feuille de résultat ; annuler ouvre la saisie manuelle.
   useEffect(() => {
-    if (showManual) return
+    const cap = nativeApp()
+    if (!cap?.nativePromise || disabled || showManual) return
+    let alive = true
+    cap.nativePromise('CapacitorBarcodeScanner', 'scanBarcode', {
+      // mêmes valeurs par défaut que l'enveloppe JS du plugin (le natif refuse un champ manquant)
+      hint: 17, // tous les formats ; isValidBarcode ne garde que les EAN/UPC
+      scanInstructions: tRef.current('scan.aim'),
+      scanButton: false,
+      scanText: ' ',
+      cameraDirection: 1, // arrière
+      scanOrientation: 3, // adaptatif
+    })
+      .then((r) => {
+        const code = (r as { ScanResult?: string }).ScanResult?.trim()
+        if (alive && code) handleDetection(code)
+      })
+      .catch(() => { if (alive) setShowManual(true) })
+    return () => { alive = false }
+  }, [disabled, showManual, handleDetection])
+
+  useEffect(() => {
+    if (showManual || nativeApp()) return
 
     let mounted = true
     scanningRef.current = true
