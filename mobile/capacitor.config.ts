@@ -12,10 +12,19 @@ const config: CapacitorConfig = {
     cleartext: !!process.env.BAYEN_URL,
     // le site appelle l'API et les images sur ces domaines
     allowNavigation: ['bayen.ma', '*.bayen.ma', 'localhost'],
+    // sans réseau : page Bayen (Naânaa) au lieu de l'erreur du WebView
+    errorPath: 'offline.html',
   },
   ios: {
     contentInset: 'always',
     backgroundColor: '#FFF8EC',
+  },
+  plugins: {
+    // Naânaa sur menthe au lancement ; la page le masque dès qu'elle est prête (Layout.astro),
+    // filet de sécurité : masqué au bout de 3 s quoi qu'il arrive
+    SplashScreen: { launchAutoHide: true, launchShowDuration: 3000, launchFadeOutDuration: 200, backgroundColor: '#19C08B', showSpinner: false },
+    StatusBar: { style: 'DEFAULT' },          // texte sombre sur crème, clair en mode sombre
+    Keyboard: { resize: 'native', style: 'DEFAULT' },
   },
 }
 

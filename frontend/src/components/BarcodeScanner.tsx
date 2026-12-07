@@ -82,7 +82,10 @@ export default function BarcodeScanner({ onScan, onError, disabled = false, clas
   const [torchOn, setTorchOn] = useState(false)
 
   const vibrate = useCallback(() => {
-    if ('vibrate' in navigator) navigator.vibrate(100)
+    // App iOS : retour haptique natif (navigator.vibrate n'existe pas sur iPhone)
+    const cap = nativeApp()
+    if (cap?.nativePromise) cap.nativePromise('Haptics', 'notification', { type: 'SUCCESS' }).catch(() => {})
+    else if ('vibrate' in navigator) navigator.vibrate(100)
   }, [])
 
   // Reprise après la feuille de résultat : le produit encore dans le cadre ne repart pas

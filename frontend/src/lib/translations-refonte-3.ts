@@ -402,4 +402,5 @@ export const refonte3 = {
   'toComplete.homeCta':        { fr: 'Compléter une fiche · +20 pts', ary: 'كمّل منتوج وربح 20 نقطة' },
   'seo.toComplete.title':      { fr: 'Produits à compléter — Bayen', ary: 'منتوجات خاصها تتكمّل — باين' },
   'seo.toComplete.desc':       { fr: "Aide Bayen à noter les produits vendus au Maroc : photographie l'étiquette des produits dont les infos manquent et gagne des points.", ary: 'عاون باين ينقّط المنتوجات اللي كتتباع فالمغرب: صوّر البطاقة ديال المنتوجات اللي ناقصاهم المعلومات وربح نقط.' },
+  'app.chat':                  { fr: 'Demander à Naânaa', ary: 'سوّل نعناعة' },
 } as const satisfies Record<string, { fr: string; ary: string }>

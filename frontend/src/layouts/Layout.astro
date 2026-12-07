@@ -8,6 +8,7 @@ import ThemeToggle from '@/components/ThemeToggle'
 import Logo from '@/components/Logo.astro'
 import CartNavButton from '@/components/CartNavButton'
 import SiteMenu from '@/components/SiteMenu.astro'
+import ChatButton from '@/components/ChatButton.astro'
 import { getLocale, t } from '@/lib/i18n'
 
 // Lire la locale depuis le cookie SSR
@@ -90,6 +91,34 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
     <SeoHead title={title} description={description} path={path} ogImage={ogImage} ogType={ogType} jsonLd={jsonLd} noindex={noindex} />
     <!-- Balises propres à la page (ex. rel prev/next de la pagination des rayons) -->
     <slot name="head" />
+    <!-- App iOS (Capacitor) : le pont natif est injecté avant la page. html[data-app] active
+         les réglages « app native » (globals.css) ; le site web n'est pas touché. -->
+    <script is:inline>
+      (function () {
+        var cap = window.Capacitor;
+        if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
+        var root = document.documentElement;
+        root.setAttribute('data-app', 'ios');
+        // pas de zoom sur les champs ni au pincement : comportement d'une app
+        var vp = document.querySelector('meta[name="viewport"]');
+        if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no');
+        // transition douce entre les pages (navigation entre documents, sans routeur JS)
+        var vt = document.createElement('style');
+        vt.textContent = '@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}';
+        document.head.appendChild(vt);
+        function call(plugin, method, opts) {
+          try { return cap.nativePromise(plugin, method, opts || {}).catch(function () {}); } catch (e) {}
+        }
+        window.bayenNative = { call: call };
+        // écran de lancement (Naânaa) masqué dès que la page est prête ; barre au-dessus du clavier masquée
+        function ready() {
+          call('SplashScreen', 'hide', { fadeOutDuration: 200 });
+          call('Keyboard', 'setAccessoryBarVisible', { isVisible: false });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+        else ready();
+      })();
+    </script>
     <!-- Appliquer locale + thème sauvegardés avant le premier paint -->
     <script is:inline>
       (function() {
@@ -138,6 +167,7 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
       <header class="topbar md:hidden">
         <a class="logo relief" href="/" aria-label={t('layout.homeAria', locale)}><Logo variant={locale === 'ary' ? 'arabe' : 'wordmark'} label="" /></a>
         <div class="flex gap-2">
+          <ChatButton />
           <slot name="topbar-end"><CartNavButton label={t('nav.cart', locale)} client:load /></slot>
           <button type="button" class="icon-btn " data-open-menu aria-label={t('nav.menu', locale)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
         </div>
@@ -344,7 +374,10 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
             if (el && el.shadowRoot) {
               clearInterval(t);
               var st = document.createElement('style');
-              st.textContent = '.cws-bubble{box-shadow:0 0 0 2px #FFF8EC,4px 4px 0 2px #1B1B1B !important}' +
+              // App iOS : pas de bulle flottante, l'assistant s'ouvre en plein écran depuis le bouton message
+              var app = document.documentElement.hasAttribute('data-app');
+              st.textContent = (app ? '.cws-bubble,.cws-tooltip{display:none !important}' : '') +
+                '.cws-bubble{box-shadow:0 0 0 2px #FFF8EC,4px 4px 0 2px #1B1B1B !important}' +
                 '@media (max-width:767px){' +
                 '.cws-bubble{bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}' +
                 '.cws-tooltip{bottom:calc(172px + env(safe-area-inset-bottom,0px)) !important}}' +
@@ -353,6 +386,14 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
             } else if (++tries > 40) clearInterval(t);
           }, 250);
         }
+        // Bouton message (app iOS) : ouvre la fenêtre du widget, qui est plein écran sur mobile
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest && e.target.closest('[data-open-chat]');
+          if (!btn) return;
+          var el = document.querySelector('nbot-widget-cmuo4khtm00073an14m812yxp');
+          var bubble = el && el.shadowRoot && el.shadowRoot.querySelector('.cws-bubble');
+          if (bubble) bubble.click();
+        });
         if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 });
         else setTimeout(load, 1500);
       })();
