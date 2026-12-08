@@ -395,6 +395,11 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
           s.src = 'https://chat.nbot.ma/api/w/bayen/embed';
           s.async = true;
           document.body.appendChild(s);
+          // la bulle reste masquée tant que nos règles ne sont pas posées (sinon elle clignote,
+          // surtout dans l'app où elle doit disparaître)
+          var hide = document.createElement('style');
+          hide.textContent = 'nbot-widget-cmuo4khtm00073an14m812yxp:not([data-pret]){visibility:hidden}';
+          document.head.appendChild(hide);
           var tries = 0;
           var t = setInterval(function () {
             var el = document.querySelector('nbot-widget-cmuo4khtm00073an14m812yxp');
@@ -414,8 +419,12 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
                 '.cws-tooltip{bottom:calc(172px + env(safe-area-inset-bottom,0px)) !important}}' +
                 '@media print{.cws-bubble,.cws-tooltip{display:none !important}}';
               el.shadowRoot.appendChild(st);
-            } else if (++tries > 40) clearInterval(t);
-          }, 250);
+              el.setAttribute('data-pret', '');
+            } else if (++tries > 200) {
+              clearInterval(t);
+              if (el) el.setAttribute('data-pret', '');
+            }
+          }, 50);
         }
         // Bouton message (app iOS) : ouvre la fenêtre du widget, qui est plein écran sur mobile
         document.addEventListener('click', function (e) {

@@ -1,0 +1,11 @@
+// Header App Store : header-store.html → store/header.png (5244×2950)
+const { chromium } = require(process.env.PW || '/Users/amine/Code/netspace-ui-passe/node_modules/playwright')
+const path = require('path')
+;(async () => {
+  const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {})
+  const p = await b.newPage({ viewport: { width: 2622, height: 1475 }, deviceScaleFactor: 2 })
+  await p.goto('file://' + path.join(__dirname, 'header-store.html'), { waitUntil: 'networkidle' })
+  await p.waitForTimeout(500)
+  await p.screenshot({ path: path.join(__dirname, 'store', 'header.png') })
+  await b.close()
+})()

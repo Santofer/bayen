@@ -20,9 +20,9 @@ const config: CapacitorConfig = {
     backgroundColor: '#FFF8EC',
   },
   plugins: {
-    // Naânaa sur menthe au lancement ; la page le masque dès qu'elle est prête (Layout.astro),
+    // scène riso (Naânaa, thé à la menthe) + logo au lancement (splash/splash.html) ; la page le masque dès qu'elle est prête (Layout.astro),
     // filet de sécurité : masqué au bout de 3 s quoi qu'il arrive
-    SplashScreen: { launchAutoHide: true, launchShowDuration: 3000, launchFadeOutDuration: 200, backgroundColor: '#19C08B', showSpinner: false },
+    SplashScreen: { launchAutoHide: true, launchShowDuration: 3000, launchFadeOutDuration: 200, backgroundColor: '#FDD577', showSpinner: false },
     StatusBar: { style: 'DEFAULT' },          // texte sombre sur crème, clair en mode sombre
     Keyboard: { resize: 'native', style: 'DEFAULT' },
   },
