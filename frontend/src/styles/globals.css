@@ -1035,3 +1035,22 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
 [data-app] .site-footer, [data-app] .sigle-fab { display: none !important; }
 /* Champs : 16 px minimum, iOS ne zoome plus à la saisie */
 [data-app] input, [data-app] textarea, [data-app] select { font-size: max(16px, 1em); }
+
+/* Barre d'état (app) : la page passe sous l'heure et la peint de sa couleur. Le premier bandeau
+   coloré (PageHero) remonte jusqu'en haut de l'écran ; sinon c'est le fond de la page. */
+[data-app] body { padding-top: env(safe-area-inset-top, 0px); }
+[data-app] .band.page-top { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+[data-app] .site-menu .sheet { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
+
+/* Accueil de l'app (pages/app.astro) : toutes les fonctions, façon écran d'accueil iOS */
+.app-scan { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 24px; text-decoration: none; color: var(--color-foreground); }
+.app-scan .ico { flex: none; width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; color: var(--color-encre); background: var(--color-menthe); border: 2px solid var(--color-encre); box-shadow: 3px 3px 0 var(--color-hard); }
+.app-scan .ico svg { width: 30px; height: 30px; }
+.app-quick { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 18px; font-weight: 700; font-size: 14.5px; line-height: 1.2; text-decoration: none; color: var(--color-foreground); }
+.app-quick svg { flex: none; width: 22px; height: 22px; }
+.app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; }
+.app-tile { display: grid; justify-items: center; gap: 6px; text-decoration: none; color: inherit; text-align: center; }
+.app-tile .ico { width: 58px; height: 58px; border-radius: 17px; display: grid; place-items: center; background: var(--ico-bg); color: var(--color-encre); border: 2px solid var(--color-encre); box-shadow: 2px 2px 0 var(--color-hard); }
+.app-tile .ico svg { width: 26px; height: 26px; }
+.app-tile .lbl { font-size: 11.5px; font-weight: 600; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 768px) { .app-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

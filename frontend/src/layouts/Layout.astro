@@ -99,9 +99,11 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
         if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
         var root = document.documentElement;
         root.setAttribute('data-app', 'ios');
+        // l'accueil de l'app regroupe toutes les fonctions (pages/app.astro) au lieu de l'accueil du site
+        if (location.pathname === '/') { location.replace('/app' + location.search); return; }
         // pas de zoom sur les champs ni au pincement : comportement d'une app
         var vp = document.querySelector('meta[name="viewport"]');
-        if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no');
+        if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
         // transition douce entre les pages (navigation entre documents, sans routeur JS)
         var vt = document.createElement('style');
         vt.textContent = '@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}';
@@ -111,9 +113,15 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
         }
         window.bayenNative = { call: call };
         // écran de lancement (Naânaa) masqué dès que la page est prête ; barre au-dessus du clavier masquée
+        // couleur de l'heure et de la batterie selon le thème du site (sombre = texte clair)
+        function statusBar() {
+          call('StatusBar', 'setStyle', { style: root.classList.contains('dark') ? 'DARK' : 'LIGHT' });
+        }
         function ready() {
           call('SplashScreen', 'hide', { fadeOutDuration: 200 });
           call('Keyboard', 'setAccessoryBarVisible', { isVisible: false });
+          statusBar();
+          new MutationObserver(statusBar).observe(root, { attributes: true, attributeFilter: ['class'] });
         }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
         else ready();
@@ -224,7 +232,7 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
     {!hideNav && (
       <!-- Barre d'onglets mobile : îlot flottant, scan au centre -->
       <nav class="tabbar md:hidden" aria-label={t('nav.main', locale)}>
-        <a href="/" class:list={[{ on: currentPath === '/' }]} aria-current={currentPath === '/' ? 'page' : undefined}>
+        <a href="/" class:list={[{ on: currentPath === '/' || currentPath === '/app' }]} aria-current={currentPath === '/' || currentPath === '/app' ? 'page' : undefined}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" /></svg>
           {t('nav.home', locale)}
         </a>

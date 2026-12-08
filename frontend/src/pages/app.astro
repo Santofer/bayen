@@ -1,0 +1,67 @@
+---
+/**
+ * Écran d'accueil de l'app iOS : toutes les fonctions de Bayen sur un seul écran
+ * (scan, recherche, raccourcis, rubriques du menu en grille d'icônes).
+ * L'app y est envoyée à la place de « / » (Layout.astro) ; hors index sur le web.
+ */
+import Layout from '@/layouts/Layout.astro'
+import { getLocale, t } from '@/lib/i18n'
+import { menuGroups, I } from '@/lib/menu'
+
+const locale = getLocale(Astro.cookies?.get('bayen_locale')?.value ?? null)
+const groups = menuGroups(locale)
+const SEARCH_ICON = '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'
+---
+<Layout title={t('app.title', locale)} description={t('seo.home.desc', locale)} path="/app" noindex>
+  <main class="screen max-md:pt-[14px]">
+    <section class="section gap-4">
+      <div class="naanaa">
+        <div class="m"><img src="/mascotte/naanaa-salut.webp" alt="" width="72" height="72" /></div>
+        <p class="bubble"><b>{t('app.hello', locale)}</b><br />{t('app.helloSub', locale)}</p>
+      </div>
+
+      <!-- Action principale : le scan, en grand -->
+      <a class="app-scan card tint-menthe" href="/scan">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={I.scan} /></span>
+        <span class="grid gap-0.5">
+          <b class="disp text-[22px] leading-tight">{t('home.scanBtn', locale)}</b>
+          <span class="text-[14px] font-medium">{t('app.scanSub', locale)}</span>
+        </span>
+      </a>
+
+      <div class="grid grid-cols-2 gap-3">
+        <a class="app-quick card tint-figue" href="/analyser-repas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={I.camera} />
+          {t('nav.meal', locale)}
+        </a>
+        <a class="app-quick card tint-myrtille" href="/comparer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={I.scale} />
+          {t('nav.compare', locale)}
+        </a>
+      </div>
+
+      <form action="/recherche" method="get" role="search">
+        <label class="card flex h-[50px] items-center gap-2.5 rounded-full px-4 shadow-[3px_3px_0_var(--color-hard)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring">
+          <svg class="size-[22px] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={SEARCH_ICON} />
+          <input name="q" type="search" placeholder={t('home.searchPlaceholderMobile', locale)} aria-label={t('home.searchAria', locale)} class="w-0 min-w-0 flex-1 border-0 bg-transparent font-medium text-foreground outline-none" />
+        </label>
+      </form>
+    </section>
+
+    {groups.map((g) => (
+      <section class="section gap-3">
+        <p class="eyebrow">{g.label}</p>
+        <div class="app-grid">
+          {g.items.filter((it) => it.href !== '/scan').map((it) => (
+            <a class="app-tile" href={it.href}>
+              <span class="ico" style={`--ico-bg: ${it.bg}`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={it.icon} />
+              </span>
+              <span class="lbl">{it.label}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</Layout>
