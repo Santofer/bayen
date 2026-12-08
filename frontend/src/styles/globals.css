@@ -1032,13 +1032,13 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
 }
 [data-app] button:active, [data-app] a.card:active, [data-app] a.pcard:active { transform: scale(.97); transition: transform .08s; }
 /* Éléments propres au web, sans objet dans l'app (le menu reste ouvrable par le bouton de la barre du haut) */
-[data-app] .site-footer, [data-app] .sigle-fab { display: none !important; }
+[data-app] .site-footer, [data-app] .sigle-fab, [data-app] [data-open-menu] { display: none !important; }
 /* Champs : 16 px minimum, iOS ne zoome plus à la saisie */
 [data-app] input, [data-app] textarea, [data-app] select { font-size: max(16px, 1em); }
 
 /* Barre d'état (app) : la page passe sous l'heure et la peint de sa couleur. Le premier bandeau
    coloré (PageHero) remonte jusqu'en haut de l'écran ; sinon c'est le fond de la page. */
-[data-app] body { padding-top: env(safe-area-inset-top, 0px); }
+[data-app] body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); } /* footer masqué : place pour la barre d'onglets */
 [data-app] .band.page-top { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
 [data-app] .site-menu .sheet { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
 
@@ -1054,3 +1054,6 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
 .app-tile .ico svg { width: 26px; height: 26px; }
 .app-tile .lbl { font-size: 11.5px; font-weight: 600; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (min-width: 768px) { .app-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* App : barre d'onglets à la hauteur naturelle d'une barre iOS flottante (juste au-dessus de l'indicateur d'accueil) */
+[data-app] .tabbar { bottom: max(6px, calc(env(safe-area-inset-bottom, 0px) - 14px)); }

@@ -1,0 +1,37 @@
+---
+// Politique de confidentialité — URL exigée par l'App Store (fiche + app)
+export const prerender = false
+
+import Layout from '@/layouts/Layout.astro'
+import PageHero from '@/components/PageHero.astro'
+import { getLocale, t } from '@/lib/i18n'
+
+const locale = getLocale(Astro.cookies?.get('bayen_locale')?.value ?? null)
+
+const ED = 'section md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:items-start md:gap-x-12'
+const SECTIONS = [
+  ['privacy.s1.h', 'privacy.s1.p1'],
+  ['privacy.s2.h', 'privacy.s2.p1', 'privacy.s2.p2', 'privacy.s2.p3'],
+  ['privacy.s3.h', 'privacy.s3.p1'],
+  ['privacy.s4.h', 'privacy.s4.p1', 'privacy.s4.p2', 'privacy.s4.p3'],
+  ['privacy.s5.h', 'privacy.s5.p1'],
+  ['privacy.s6.h', 'privacy.s6.p1'],
+  ['privacy.s7.h', 'privacy.s7.p1', 'privacy.s7.p2'],
+] as const
+---
+
+<Layout title={`${t('privacy.title', locale)} — Bayen`} description={t('privacy.seoDesc', locale)} path="/confidentialite" mobileTopbar={false}>
+  <PageHero tone="primary" mascot="loupe" kicker="Bayen" title={t('privacy.title', locale)} subtitle={t('privacy.subtitle', locale)} />
+
+  <main class="screen pt-5 md:pt-10">
+    {SECTIONS.map(([h, ...ps]) => (
+      <section class={ED}>
+        <h2 class="disp d-m md:text-[26px]">{t(h, locale)}</h2>
+        <div class="grid max-w-[68ch] gap-3 text-[15px] leading-relaxed">
+          {ps.map((p) => <p>{t(p, locale)}</p>)}
+        </div>
+      </section>
+    ))}
+    <p class="section muted text-center text-xs">{t('privacy.updated', locale)}</p>
+  </main>
+</Layout>

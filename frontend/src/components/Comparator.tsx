@@ -179,6 +179,21 @@ export default function Comparator() {
 
   useEffect(() => { if (a && b) fetchVerdict() }, [a, b, fetchVerdict])
 
+  // Lien partageable /comparer?a=<code-barres>&b=<code-barres> : préremplit le duel
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const codes = [params.get('a'), params.get('b')].filter((c): c is string => !!c && /^\d{6,14}$/.test(c))
+    if (!codes.length) return
+    fetch(`${DIRECTUS_URL}/items/products?filter[barcode][_in]=${codes.join(',')}&fields=${FIELDS}`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ data: Product[] }>) : null))
+      .then((json) => {
+        const find = (c: string | undefined) => json?.data.find((p) => p.barcode === c) ?? null
+        setA(find(codes[0]))
+        setB(find(codes[1]))
+      })
+      .catch(() => { /* silencieux : duel vide */ })
+  }, [])
+
   // Lignes de comparaison (meilleur = plus bas sauf score : plus haut)
   const rows: Array<{ label: string; av: string; bv: string; better: 'A' | 'B' | null }> = []
   if (a && b) {

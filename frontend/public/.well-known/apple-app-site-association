@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["29LGF597H5.ma.bayen.app"],
+        "components": [
+          { "/": "/api/*", "exclude": true, "comment": "API interne du site" },
+          { "/": "/admin/*", "exclude": true },
+          { "/": "*", "comment": "Toutes les pages de bayen.ma s'ouvrent dans l'app iOS si elle est installée" }
+        ]
+      }
+    ]
+  }
+}
