@@ -24,6 +24,7 @@
  *   GET  /bayen-api/cosmetic-ingredients → Autocomplétion INCI (univers beauté)
  *   POST /bayen-api/cosmetic-score       → Recalcul admin du score cosmétique
  *   POST /bayen-api/audit-nutrition      → Garde-fous nutritionnels (admin, cron 09:15)
+ *   POST /bayen-api/delete-account     → Suppression de son propre compte (App Store 5.1.1(v))
  *   GET  /bayen-api/og/:barcode(.jpg)    → Image d'aperçu de lien d'une fiche (JPEG 1200×630)
  */
 
@@ -51,6 +52,7 @@ import { registerCosmeticEndpoints } from './cosmetic.js'
 import { registerAuditNutritionEndpoint } from './audit-nutrition.js'
 import { registerOgEndpoint } from './og.js'
 import { registerToCompleteEndpoint } from './to-complete.js'
+import { registerDeleteAccountEndpoint } from './delete-account.js'
 
 export default (router: Router, context: Record<string, unknown>) => {
   registerScanEndpoint(router, context as unknown as Parameters<typeof registerScanEndpoint>[1])
@@ -77,4 +79,5 @@ export default (router: Router, context: Record<string, unknown>) => {
   registerAuditNutritionEndpoint(router, context as unknown as Parameters<typeof registerAuditNutritionEndpoint>[1])
   registerOgEndpoint(router, context as unknown as Parameters<typeof registerOgEndpoint>[1])
   registerToCompleteEndpoint(router, context as unknown as Parameters<typeof registerToCompleteEndpoint>[1])
+  registerDeleteAccountEndpoint(router, context as unknown as Parameters<typeof registerDeleteAccountEndpoint>[1])
 }

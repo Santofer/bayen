@@ -241,6 +241,18 @@ export async function getAccessToken(): Promise<string | null> {
   return refreshed ? accessToken : null
 }
 
+/** Suppression définitive du compte connecté (endpoint bayen-api), puis déconnexion locale */
+export async function deleteAccount(): Promise<void> {
+  const token = await getAccessToken()
+  if (!token) throw new Error('not-authenticated')
+  const res = await fetch(`${DIRECTUS_URL}/bayen-api/delete-account`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (!res.ok) throw new Error(`${res.status}`)
+  await logout()
+}
+
 /** Vérifie si l'utilisateur est authentifié (a un refresh_token stocké) */
 /**
  * En-tête Authorization pour les endpoints custom appelés en direct

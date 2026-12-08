@@ -9,9 +9,9 @@
  */
 
 import { useState, useEffect, useCallback, type ReactNode } from 'react'
-import { Moon, Globe, User, Trophy, NotebookPen, Camera, ScanLine, ShoppingBasket, Handshake, LogOut, Pencil } from 'lucide-react'
+import { Moon, Globe, User, Trophy, NotebookPen, Camera, ScanLine, ShoppingBasket, Handshake, LogOut, Pencil, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { getAccessToken, isAuthenticated, logout } from '@/lib/auth'
+import { deleteAccount, getAccessToken, isAuthenticated, logout } from '@/lib/auth'
 import { useLocale } from '@/lib/i18n'
 import { scoreFill } from '@/lib/score-colors'
 import { getHistory, onHistoryChange, type ScanHistoryEntry } from '@/lib/scan-history'
@@ -264,6 +264,16 @@ export default function AccountDashboard() {
     window.location.href = '/'
   }
 
+  async function handleDelete(): Promise<void> {
+    if (!window.confirm(t('account.deleteConfirm'))) return
+    try {
+      await deleteAccount()
+      window.location.href = '/'
+    } catch {
+      window.alert(t('account.deleteFailed'))
+    }
+  }
+
   if (loading) {
     return (
       <section className="section">
@@ -468,6 +478,11 @@ export default function AccountDashboard() {
             <button type="button" onClick={() => void handleLogout()} className={cn(ROW, 'text-destructive')}>
               <RowLabel icon={<LogOut {...ICON} />}>{t('nav.logout')}</RowLabel>
               <span className="muted min-w-0 truncate text-sm">{user.email}</span>
+            </button>
+          )}
+          {user && !user.isAdmin && (
+            <button type="button" onClick={() => void handleDelete()} className={cn(ROW, 'text-destructive')}>
+              <RowLabel icon={<Trash2 {...ICON} />}>{t('account.delete')}</RowLabel>
             </button>
           )}
         </div>

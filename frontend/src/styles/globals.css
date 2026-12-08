@@ -1038,7 +1038,7 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
 
 /* Barre d'état (app) : la page passe sous l'heure et la peint de sa couleur. Le premier bandeau
    coloré (PageHero) remonte jusqu'en haut de l'écran ; sinon c'est le fond de la page. */
-[data-app] body { padding-top: env(safe-area-inset-top, 0px); }
+[data-app] body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); } /* footer masqué : place pour la barre d'onglets */
 [data-app] .band.page-top { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
 [data-app] .site-menu .sheet { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
 

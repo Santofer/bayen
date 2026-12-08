@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Captures App Store 6,9" (1320×2868) — rendu : node mobile/app-store/rendu.cjs -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Readex+Pro:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; }
+  .s {
+    width: 1320px; height: 2868px; position: relative; overflow: hidden;
+    background: var(--bg); color: #1B1B1B; font-family: 'Readex Pro', sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding-top: 170px;
+  }
+  /* grain riso léger */
+  .s::before { content: ''; position: absolute; inset: 0; opacity: .10; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .kick { font: 600 44px/1 'Readex Pro'; letter-spacing: .14em; text-transform: uppercase; background: #FFF8EC;
+    border: 5px solid #1B1B1B; border-radius: 999px; padding: 18px 38px; box-shadow: 8px 8px 0 #1B1B1B; }
+  h1 { font: 800 132px/1.02 'Unbounded'; text-align: center; letter-spacing: -.035em; margin-top: 64px; padding: 0 70px; }
+  p.sub { font: 500 52px/1.3 'Readex Pro'; text-align: center; margin-top: 40px; padding: 0 120px; }
+  .phone { position: absolute; left: 50%; top: 900px; transform: translateX(-50%) rotate(var(--rot, 0deg));
+    width: 980px; height: 2129px; border: 14px solid #1B1B1B; border-radius: 120px; overflow: hidden;
+    box-shadow: 26px 26px 0 #1B1B1B; background: #FFF8EC; }
+  .phone img { width: 100%; display: block; }
+  .naanaa { position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 10px solid #1B1B1B;
+    background: #BFEFDC; box-shadow: 12px 12px 0 #1B1B1B; overflow: hidden; z-index: 2; }
+  .naanaa img { width: 100%; height: 100%; object-fit: cover;  }
+  .logo { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+
+<section class="s" id="01-scan" style="--bg:#19C08B">
+  <span class="kick">Scanne · Comprends · Choisis</span>
+  <h1>Le score santé de tes courses</h1>
+  <p class="sub">Un code-barres, 3 secondes, une note de 0 à 100 expliquée.</p>
+  <div class="phone" style="--rot:-2deg"><img src="captures/02-fiche.png" alt=""></div>
+  <div class="naanaa" style="left:40px; top:1000px"><img src="../../frontend/public/mascotte/naanaa-scan.webp" alt=""></div>
+</section>
+
+<section class="s" id="02-accueil" style="--bg:#FFD43B">
+  <span class="kick">Pensé pour le Maroc</span>
+  <h1>Ton marché, bien lisible</h1>
+  <p class="sub">Produits marocains, en français et en darija.</p>
+  <div class="phone" style="--rot:2deg"><img src="captures/01-accueil.png" alt=""></div>
+  <div class="naanaa" style="right:40px; top:1000px"><img src="../../frontend/public/mascotte/naanaa-salut.webp" alt=""></div>
+</section>
+
+<section class="s" id="03-comparer" style="--bg:#6B7BFF">
+  <span class="kick">Comparer</span>
+  <h1>Deux produits, un gagnant</h1>
+  <p class="sub">Sucre, sel, additifs : le match ligne par ligne.</p>
+  <div class="phone" style="--rot:-2deg"><img src="captures/03-comparer.png" alt=""></div>
+</section>
+
+<section class="s" id="04-repas" style="--bg:#B98CFF">
+  <span class="kick">Mon repas</span>
+  <h1>Ton plat en photo</h1>
+  <p class="sub">Calories et macros estimées en fourchette, avec un conseil.</p>
+  <div class="phone" style="--rot:2deg"><img src="captures/05-repas.png" alt=""></div>
+  <div class="naanaa" style="left:40px; top:1000px"><img src="../../frontend/public/mascotte/naanaa-loupe.webp" alt=""></div>
+</section>
+
+<section class="s" id="05-beaute" style="--bg:#FF8FB1">
+  <span class="kick">Univers beauté</span>
+  <h1>On lit l’INCI à ta place</h1>
+  <p class="sub">Chaque ingrédient vérifié contre les listes officielles.</p>
+  <div class="phone" style="--rot:-2deg"><img src="captures/04-beaute.png" alt=""></div>
+</section>
+
+<section class="s" id="06-additifs" style="--bg:#FF5A3C">
+  <span class="kick">Additifs</span>
+  <h1>Les E-xxx, sans jargon</h1>
+  <p class="sub">150 additifs classés : sûr, limité, à éviter, interdit.</p>
+  <div class="phone" style="--rot:2deg"><img src="captures/06-additifs.png" alt=""></div>
+  <div class="naanaa" style="right:40px; top:1000px"><img src="../../frontend/public/mascotte/naanaa-astuce.webp" alt=""></div>
+</section>
+
+<section class="s" id="07-proteines" style="--bg:#19C08B">
+  <span class="kick">Univers protéines</span>
+  <h1>Plus de protéines</h1>
+  <p class="sub">Moins de sucre : classés par score, pour ne pas se faire avoir.</p>
+  <div class="phone" style="--rot:-2deg"><img src="captures/07-proteines.png" alt=""></div>
+  <div class="naanaa" style="right:40px; top:1000px"><img src="../../frontend/public/mascotte/naanaa-bravo.webp" alt=""></div>
+</section>
+
+</body>
+</html>
