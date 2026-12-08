@@ -44,6 +44,12 @@ export default function ShareButton({ productName, brand, score, barcode, classN
   const handleShare = async () => {
     // Menu ouvert : le même bouton (devenu une croix) le referme
     if (open) { setOpen(false); return }
+    // App iOS : feuille de partage native (plugin Share) ; annuler ne rouvre rien
+    const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean; nativePromise?: (p: string, m: string, o?: object) => Promise<unknown> } }).Capacitor
+    if (cap?.isNativePlatform?.() && cap.nativePromise) {
+      await cap.nativePromise('Share', 'share', { title: `${productName} — Bayen`, text: shareText, url: shareUrl }).catch(() => {})
+      return
+    }
     // Mobile : utiliser le Web Share API natif
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {

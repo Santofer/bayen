@@ -117,7 +117,25 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
         function statusBar() {
           call('StatusBar', 'setStyle', { style: root.classList.contains('dark') ? 'DARK' : 'LIGHT' });
         }
+        // Liens universels : un lien bayen.ma ouvert depuis WhatsApp, Mail… arrive sur la bonne page
+        function openLink(url) {
+          try {
+            var u = new URL(url);
+            if (!/(^|\.)bayen\.ma$/.test(u.hostname)) return;
+            var target = u.pathname + u.search + u.hash;
+            if (target !== location.pathname + location.search + location.hash) location.href = target;
+          } catch (e) {}
+        }
+        try { cap.addListener('App', 'appUrlOpen', function (d) { if (d && d.url) openLink(d.url); }); } catch (e) {}
         function ready() {
+          // lancement à froid par un lien : une seule fois par session
+          try {
+            if (!sessionStorage.getItem('bayen_launch_url')) {
+              sessionStorage.setItem('bayen_launch_url', '1');
+              var p = call('App', 'getLaunchUrl');
+              if (p) p.then(function (r) { if (r && r.url) openLink(r.url); });
+            }
+          } catch (e) {}
           call('SplashScreen', 'hide', { fadeOutDuration: 200 });
           call('Keyboard', 'setAccessoryBarVisible', { isVisible: false });
           statusBar();
@@ -384,7 +402,11 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
               var st = document.createElement('style');
               // App iOS : pas de bulle flottante, l'assistant s'ouvre en plein écran depuis le bouton message
               var app = document.documentElement.hasAttribute('data-app');
-              st.textContent = (app ? '.cws-bubble,.cws-tooltip{display:none !important}' : '') +
+              // plein écran de l'app : contenu sous l'heure et au-dessus de l'indicateur d'accueil, croix de 44 px
+              st.textContent = (app ? '.cws-bubble,.cws-tooltip{display:none !important}' +
+                '.cws-window.cws-open{box-sizing:border-box !important;padding-top:env(safe-area-inset-top,0px) !important;padding-bottom:env(safe-area-inset-bottom,0px) !important}' +
+                '.cws-mx-close{width:44px !important;height:44px !important;min-width:44px !important}' +
+                '.cws-mx-close svg{width:24px !important;height:24px !important}' : '') +
                 '.cws-bubble{box-shadow:0 0 0 2px #FFF8EC,4px 4px 0 2px #1B1B1B !important}' +
                 '@media (max-width:767px){' +
                 '.cws-bubble{bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}' +
