@@ -71,7 +71,7 @@ const STATUS_CHIPS: Record<string, { label: TranslationKey; fill: string }> = {
 }
 
 // Ligne de carte « réglages » (maquette : 14 × 16 px, filet entre les lignes)
-const ROW = 'flex w-full items-center justify-between gap-3 border-b-[1.5px] border-line px-4 py-3.5 text-start last:border-b-0 hover:bg-muted/60'
+const ROW = 'flex w-full min-w-0 items-center justify-between gap-3 border-b-[1.5px] border-line px-4 py-3.5 text-start last:border-b-0 hover:bg-muted/60'
 
 function RowLabel({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
@@ -440,7 +440,7 @@ export default function AccountDashboard() {
             <span className="font-semibold">
               <span className={cn(locale !== 'fr' && 'muted font-normal')}>Français</span>
               {' · '}
-              <span lang="ar" className={cn(locale !== 'ary' && 'muted font-normal')}>العربية</span>
+              <span lang="ar" className={cn(locale !== 'ary' && 'muted font-normal')}>الدارجة</span>
             </span>
           </button>
           <a href="/profil" className={ROW}>
@@ -536,7 +536,7 @@ export default function AccountDashboard() {
                             {TYPE_LABELS[c.type] ? t(TYPE_LABELS[c.type]) : c.type} — {new Date(c.date_created).toLocaleDateString(dateLocale)}
                           </span>
                         </span>
-                        <span className={cn('chip fill', status.fill)}>{t(status.label)}</span>
+                        <span className={cn('chip fill shrink-0', status.fill)}>{t(status.label)}</span>
                       </div>
                     )
                   })
