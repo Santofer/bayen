@@ -85,7 +85,7 @@ const defaultFilters: Filters = {
   excludeAdditives: [],
   sugarMax: null,
   proteinMin: null,
-  sort: '-scan_count',
+  sort: '-date_created',
 }
 
 /** Additif risqué proposé en exclusion (collection additives) */
