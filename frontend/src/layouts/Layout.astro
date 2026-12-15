@@ -6,6 +6,8 @@ import UserMenu from '@/components/UserMenu'
 import LocaleToggle from '@/components/LocaleToggle'
 import ThemeToggle from '@/components/ThemeToggle'
 import Logo from '@/components/Logo.astro'
+import BetaPill from '@/components/BetaPill.astro'
+import AppStoreBadge from '@/components/AppStoreBadge.astro'
 import CartNavButton from '@/components/CartNavButton'
 import SiteMenu from '@/components/SiteMenu.astro'
 import ChatButton from '@/components/ChatButton.astro'
@@ -44,7 +46,7 @@ const currentPath = Astro.url.pathname
 // En-tête ordinateur (maquette « Desktop ») : les univers, puis Connexion et Scanner
 const NAV = [
   { href: '/recherche', label: t('nav.food', locale) },
-  { href: '/beaute', label: t('nav.beauty', locale) },
+  { href: '/beaute', label: t('nav.beauty', locale), beta: true },
   { href: '/proteines', label: t('nav.protein', locale) },
   { href: '/analyser-repas', label: t('nav.meal', locale) },
   { href: '/blog', label: t('nav.journalBlog', locale) },
@@ -92,6 +94,7 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
     <SeoHead title={title} description={description} path={path} ogImage={ogImage} ogType={ogType} jsonLd={jsonLd} noindex={noindex} />
     <!-- Balises propres à la page (ex. rel prev/next de la pagination des rayons) -->
     <slot name="head" />
+    <meta name="apple-itunes-app" content="app-id=6844395340" />
     <!-- App iOS (Capacitor) : le pont natif est injecté avant la page. html[data-app] active
          les réglages « app native » (globals.css) ; le site web n'est pas touché. -->
     <script is:inline>
@@ -100,6 +103,8 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
         if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
         var root = document.documentElement;
         root.setAttribute('data-app', 'ios');
+        // écran d'ouverture (Naânaa qui danse) : une fois par lancement, prend le relais de l'écran natif
+        try { if (!sessionStorage.getItem('bayen_splash')) { sessionStorage.setItem('bayen_splash', '1'); root.classList.add('splash-on'); } } catch (e) {}
         // l'accueil de l'app regroupe toutes les fonctions (pages/app.astro) au lieu de l'accueil du site
         if (location.pathname === '/') { location.replace('/app/' + location.search); return; }
         // pas de zoom sur les champs ni au pincement : comportement d'une app
@@ -166,13 +171,38 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
     <script is:inline defer src="https://umami.n0.ma/script.js" data-website-id="0d7f39e8-44c0-4ec7-bcbc-01ad7917a368"></script>
   </head>
   <body class:list={["min-h-screen bg-background font-sans antialiased overflow-x-hidden", universe === 'beauty' && 'univ-beauty', universe === 'protein' && 'univ-protein']}>
+    <!-- App : écran d'ouverture (extrait de la vidéo de lancement + logo + accroche), masqué hors de l'app -->
+    <div class="app-splash" aria-hidden="true">
+      <video muted playsinline preload="auto" poster="/splash/naanaa-danse.jpg" src="/splash/naanaa-danse.mp4"></video>
+      <div class="splash-logo"><Logo variant={locale === 'ary' ? 'arabe' : 'wordmark'} label="" /></div>
+      <p class="splash-tag">{t('splash.tagline', locale)}</p>
+    </div>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        if (!root.classList.contains('splash-on')) return;
+        var el = document.querySelector('.app-splash'), v = el && el.querySelector('video'), done = false;
+        function end() {
+          if (done) return; done = true;
+          el.classList.add('out');
+          setTimeout(function () { root.classList.remove('splash-on'); if (v) v.removeAttribute('src'); }, 380);
+        }
+        if (!el) return root.classList.remove('splash-on');
+        el.addEventListener('click', end);
+        if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          v.addEventListener('ended', end);
+          var p = v.play(); if (p && p.catch) p.catch(function () { setTimeout(end, 1400); });
+        }
+        setTimeout(end, 3000); // garde-fou : jamais plus de 3 s
+      })();
+    </script>
     {!hideNav && (
       <header class="site-header hidden md:block">
         <div class="in">
           <a class="logo relief" href="/" aria-label={t('layout.homeAria', locale)}><Logo variant={locale === 'ary' ? 'arabe' : 'wordmark'} label="" /></a>
           <nav aria-label={t('nav.main', locale)}>
             {NAV.map((n) => (
-              <a href={n.href} aria-current={currentPath.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+              <a href={n.href} aria-current={currentPath.startsWith(n.href) ? 'page' : undefined}>{n.label}{'beta' in n && n.beta && <BetaPill />}</a>
             ))}
             <button type="button" class="nav-more" data-open-menu aria-haspopup="dialog">
               {t('nav.more', locale)}
@@ -205,6 +235,32 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
 
     {!hideNav && <SiteMenu />}
     {!hideNav && (
+      <aside class="store-banner card" hidden aria-label={t('appStore.bannerTitle', locale)}>
+        <img class="store-naanaa" src="/mascotte/naanaa-scan.webp" alt="" width="52" height="52" loading="lazy" />
+        <div class="min-w-0 grid gap-0.5">
+          <p class="disp text-[15px] leading-tight">{t('appStore.bannerTitle', locale)}</p>
+          <p class="text-[12.5px] leading-snug opacity-85">{t('appStore.bannerText', locale)}</p>
+          <div class="mt-1.5"><AppStoreBadge height={38} campaign="site-annonce" /></div>
+        </div>
+        <button type="button" class="store-banner-x" aria-label={t('appStore.close', locale)} data-store-close>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </aside>
+    )}
+    <script is:inline>
+      // Annonce App Store : jamais dans l'app ni sur Android ; masquée 30 jours après fermeture
+      (function () {
+        var b = document.querySelector('.store-banner');
+        if (!b || document.documentElement.hasAttribute('data-app') || /android/i.test(navigator.userAgent)) return;
+        try { if (Date.now() < Number(localStorage.getItem('bayen_store_banner') || 0)) return; } catch (e) {}
+        setTimeout(function () { b.hidden = false; }, 2500);
+        b.querySelector('[data-store-close]').addEventListener('click', function () {
+          b.hidden = true;
+          try { localStorage.setItem('bayen_store_banner', String(Date.now() + 30 * 864e5)); } catch (e) {}
+        });
+      })();
+    </script>
+    {!hideNav && (
       <!-- Le sigle reste à l'écran au défilement et ouvre le menu (voir .sigle-fab) -->
       <button type="button" class="sigle-fab" data-open-menu aria-haspopup="dialog" aria-label={t('nav.menu', locale)}>
         <Logo variant="sigle" label="" />
@@ -222,6 +278,7 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
               <ThemeToggle client:load />
               <LocaleToggle client:load />
             </div>
+            <div class="mt-3"><AppStoreBadge height={44} campaign="site-footer" /></div>
           </div>
           <nav aria-label={t('layout.footerNav', locale)} class="grid grid-cols-2 gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
             {FOOTER_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}

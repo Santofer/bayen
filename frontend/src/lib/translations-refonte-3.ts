@@ -414,4 +414,12 @@ export const refonte3 = {
   // ── Partage du score en image (story 1080×1920, ShareScoreButton) ──
   'shareScore.button':         { fr: 'Partager ce score', ary: 'بارطاجي هاد النقطة' },
   'shareScore.tagline':        { fr: "Scanne avant d'acheter", ary: 'سكاني قبل ما تشري' },
+  // ── Bêta (univers beauté), annonce App Store, écran d'ouverture de l'app ──
+  'common.beta':               { fr: 'Bêta', ary: 'تجريبي' },
+  'common.betaHint':           { fr: 'Univers en test : les notes beauté peuvent encore bouger.', ary: 'هاد القسم مازال فالتجربة: النقط ديال التجميل يقدرو يتبدلو.' },
+  'appStore.badgeAlt':         { fr: "Télécharger dans l'App Store", ary: 'نزّل من App Store' },
+  'appStore.bannerTitle':      { fr: "Bayen est sur l'App Store", ary: 'باين ولّا فـ App Store' },
+  'appStore.bannerText':       { fr: "Scanne plus vite avec l'app iPhone, gratuite.", ary: 'سكاني بالزربة مع التطبيق ديال الآيفون، فابور.' },
+  'appStore.close':            { fr: "Masquer l'annonce", ary: 'خبّي الإعلان' },
+  'splash.tagline':            { fr: 'Scanné w koulchi Bayn !', ary: 'صكاني… و كلشي باين!' },
 } as const satisfies Record<string, { fr: string; ary: string }>

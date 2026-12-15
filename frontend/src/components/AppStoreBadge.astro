@@ -1,0 +1,13 @@
+---
+/** Badge officiel « Télécharger dans l'App Store » (Apple), en français ou en arabe selon la langue. */
+import { getLocale, t } from '@/lib/i18n'
+interface Props { height?: number; campaign?: string }
+const { height = 44, campaign } = Astro.props
+const locale = getLocale(Astro.cookies?.get('bayen_locale')?.value ?? null)
+const ar = locale === 'ary'
+// ct = jeton de campagne App Store Connect (source des installations), facultatif
+const href = `https://apps.apple.com/ma/app/id6844395340${campaign ? `?ct=${campaign}` : ''}`
+---
+<a class="store-badge" href={href} target="_blank" rel="noopener noreferrer" aria-label={t('appStore.badgeAlt', locale)}>
+  <img src={ar ? '/badges/app-store-ar.svg' : '/badges/app-store-fr.svg'} alt={t('appStore.badgeAlt', locale)} height={height} width={Math.round(height * (ar ? 2.99 : 3.16))} style={`height:${height}px;width:auto`} />
+</a>

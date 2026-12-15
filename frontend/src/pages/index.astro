@@ -4,6 +4,7 @@
 export const prerender = false
 
 import Layout from '@/layouts/Layout.astro'
+import BetaPill from '@/components/BetaPill.astro'
 import ProductCard, { ScoreSticker, productTint } from '@/components/ProductCard.tsx'
 import { getLocale, readingTime, t } from '@/lib/i18n'
 import type { Article, ArticleCategory, Product } from '@/lib/types'
@@ -62,7 +63,7 @@ const SUGGESTIONS = [
 // Quatre univers (maquettes Main / Desktop) : aplat de l'univers, texte encre
 const UNIVERSES = [
   { href: '/recherche', bg: 'bg-menthe', title: t('nav.food', locale), desc: t('home.uni.foodDesc', locale), icon: '<path d="M5 19c0-8.5 5.5-14 14-14 0 9-5.5 14-14 14z"/><path d="M5 19l8-8"/>' },
-  { href: '/beaute', bg: 'bg-beauty', title: t('nav.beauty', locale), desc: t('home.uni.beautyDesc', locale), icon: '<path d="M12 3c4 5 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 11 8 8 12 3z"/>' },
+  { href: '/beaute', bg: 'bg-beauty', title: t('nav.beauty', locale), beta: true, desc: t('home.uni.beautyDesc', locale), icon: '<path d="M12 3c4 5 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 11 8 8 12 3z"/>' },
   { href: '/proteines', bg: 'bg-protein', title: t('nav.protein', locale), desc: t('home.uni.proteinDesc', locale), icon: '<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>' },
   { href: '/analyser-repas', bg: 'bg-ai', title: t('nav.meal', locale), desc: t('home.uni.mealDesc', locale), icon: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="4"/>' },
 ]
@@ -189,7 +190,7 @@ const appLd = {
         {UNIVERSES.map((u) => (
           <a href={u.href} class:list={['card grid gap-[22px] p-3.5 text-encre md:gap-10 md:p-[22px]', u.bg]}>
             <span class="u-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={u.icon} /></span>
-            <span><b class="disp d-s block md:text-[20px]">{u.title}</b><span class="text-[12.5px] md:text-[15px]">{u.desc}</span></span>
+            <span><b class="disp d-s block md:text-[20px]">{u.title}{'beta' in u && u.beta && <BetaPill />}</b><span class="text-[12.5px] md:text-[15px]">{u.desc}</span></span>
           </a>
         ))}
       </div>

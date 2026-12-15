@@ -525,6 +525,8 @@ export default function SearchPage({ initialUniverse, initialCosmeticCategory, s
 
   return (
     <>
+      {/* App : barre du haut + recherche + filtres restent en haut au défilement (globals.css .search-head) */}
+      <div className="search-head">
       {showTopbar && (
         <header className="topbar pb-0 md:p-0">
           <a className="icon-btn md:hidden" href="/" aria-label={t('nav.back')}>
@@ -594,7 +596,7 @@ export default function SearchPage({ initialUniverse, initialCosmeticCategory, s
                   : 'border-transparent bg-transparent'
               )}
             >
-              {u === 'food' ? t('beauty.food') : t('beauty.cosmetic')}
+              {u === 'food' ? t('beauty.food') : <>{t('beauty.cosmetic')}<span className="beta-pill" title={t('common.betaHint')}>{t('common.beta')}</span></>}
             </button>
           ))}
         </div>
@@ -770,6 +772,7 @@ export default function SearchPage({ initialUniverse, initialCosmeticCategory, s
           </label>
         </div>
       </section>
+      </div>
 
       <section className="section gap-3">
         {/* Squelette de chargement */}
