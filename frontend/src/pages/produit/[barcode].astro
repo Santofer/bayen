@@ -3,6 +3,7 @@
 export const prerender = false
 
 import Layout from '@/layouts/Layout.astro'
+import BetaPill from '@/components/BetaPill.astro'
 import ScoreDisplay, { ratioFill } from '@/components/ScoreDisplay.tsx'
 import EstimateWithAI from '@/components/EstimateWithAI.tsx'
 import { productTint } from '@/components/ProductCard.tsx'
@@ -978,7 +979,7 @@ const showPrices = (prices?.count ?? 0) >= PRICE_MIN_REPORTS
                 {product.category_id && (
                   <a href={`/categories/${product.category_slug ?? product.category_id}`} class="chip hover:bg-muted">{product.category_name ?? t('search.category', locale)}</a>
                 )}
-                {isCosmetic && <span class="chip fill bg-beauty">{t('beauty.badge', locale)}</span>}
+                {isCosmetic && <span class="chip fill bg-beauty">{t('beauty.badge', locale)}<BetaPill /></span>}
                 {cosmeticCategoryKey && (
                   <a href={`/beaute?cat=${product.cosmetic_category}`} class="chip hover:bg-muted">{t(cosmeticCategoryKey, locale)}</a>
                 )}
@@ -1204,7 +1205,8 @@ const showPrices = (prices?.count ?? 0) >= PRICE_MIN_REPORTS
               <InciList ingredients={cosmeticIngredients} inciText={product.inci_text as string} client:load />
             )}
   {/* Enrichir depuis OFF (produits Directus incomplets) */}
-            {!isCosmetic && scanResult.source === 'directus' && product.id && (
+            {/* off_id : déjà enrichi depuis OFF, ce qui manque encore n'y est pas (ex. aucun additif) */}
+            {!isCosmetic && scanResult.source === 'directus' && product.id && !product.off_id && (
               <EnrichFromOff
                 productId={product.id as string}
                 barcode={barcode as string}

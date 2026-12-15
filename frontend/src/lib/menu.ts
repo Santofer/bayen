@@ -5,7 +5,7 @@
 import { t } from '@/lib/i18n'
 import type { Locale } from '@/lib/translations'
 
-export interface MenuItem { href: string; label: string; icon: string; bg: string }
+export interface MenuItem { href: string; label: string; icon: string; bg: string; beta?: boolean }
 export interface MenuGroup { label: string; items: MenuItem[] }
 
 export const I = {
@@ -42,12 +42,12 @@ export function menuGroups(locale: Locale): MenuGroup[] {
     label: t('nav.explore', locale),
     items: [
       { href: '/recherche', label: t('nav.food', locale), icon: I.leaf, bg: C.menthe },
-      { href: '/beaute', label: t('nav.beauty', locale), icon: I.drop, bg: C.framboise },
+      { href: '/beaute', label: t('nav.beauty', locale), icon: I.drop, bg: C.framboise, beta: true },
       { href: '/proteines', label: t('nav.protein', locale), icon: I.dumbbell, bg: C.myrtille },
       { href: '/categories', label: t('search.categories', locale), icon: I.grid, bg: C.citron },
       { href: '/additifs', label: t('nav.additives', locale), icon: I.flask, bg: C.tomate },
       { href: '/ingredients', label: t('nav.ingredients', locale), icon: I.sprout, bg: C.menthe },
-      { href: '/ingredients-cosmetiques', label: t('nav.inci', locale), icon: I.spark, bg: C.framboise },
+      { href: '/ingredients-cosmetiques', label: t('nav.inci', locale), icon: I.spark, bg: C.framboise, beta: true },
       { href: '/comparer', label: t('nav.compare', locale), icon: I.scale, bg: C.myrtille },
     ],
   },

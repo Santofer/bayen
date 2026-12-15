@@ -1067,3 +1067,61 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
 
 /* App : barre d'onglets à la hauteur naturelle d'une barre iOS flottante (juste au-dessus de l'indicateur d'accueil) */
 [data-app] .tabbar { bottom: max(6px, calc(env(safe-area-inset-bottom, 0px) - 14px)); }
+
+/* Pastille « Bêta » (BetaPill.astro) : citron + encre, fiole de labo */
+.beta-pill { display: inline-flex; align-items: center; gap: 3px; flex: none; vertical-align: middle; margin-inline-start: 6px; padding: 1px 7px 1px 5px; border-radius: 999px; background: var(--color-citron); color: var(--color-encre); border: 1.5px solid var(--color-encre); font: 700 10.5px/1.5 var(--font-sans); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.beta-pill svg { width: 11px; height: 11px; }
+.app-tile .ico { position: relative; }
+.app-tile .beta-pill { position: absolute; top: -7px; inset-inline-end: -10px; margin: 0; padding: 0 5px; font-size: 9px; }
+.app-tile .beta-pill svg { display: none; }
+
+/* App : la barre du haut reste à l'écran au défilement (comme une barre de navigation iOS).
+   1) barres posées dans la page : collantes, fond flouté, elles passent sous l'heure ; */
+[data-app] .topbar:not(.band .topbar, .search-head .topbar) {
+  position: sticky; top: 0; z-index: 47;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 10px;
+  background: color-mix(in srgb, var(--color-background) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+/* 2) barre d'un bandeau coloré (PageHero) : fixée, à la couleur du bandeau ; le bandeau lui garde sa place */
+[data-app] .band.page-top { padding-top: calc(72px + env(safe-area-inset-top, 0px)); } /* barre (58) + écart de la grille (14) */
+[data-app] .band .topbar {
+  position: fixed; inset: 0 0 auto; z-index: 47;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 4px;
+  background: var(--band, var(--color-menthe)); border-bottom: 2px solid var(--color-encre);
+}
+/* 3) recherche : barre + champ + puces de filtres restent ensemble en haut */
+[data-app] .search-head:has(> .topbar) {
+  position: sticky; top: 0; z-index: 47; display: grid; gap: 10px;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 0 12px;
+  max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--color-background) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 2px solid var(--color-line);
+}
+.search-head { display: contents; }
+[data-app] .search-head:has(> .topbar) { display: grid; }
+
+/* Annonce App Store (Layout) : carte flottante au-dessus de la barre d'onglets, fermable */
+.store-banner { position: fixed; z-index: 44; inset-inline: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); display: flex; align-items: center; gap: 12px; padding: 12px 40px 12px 12px; border-radius: 20px; background: var(--color-citron); color: var(--color-encre); animation: store-in .35s cubic-bezier(.2, .9, .3, 1.2) both; }
+.store-banner[hidden] { display: none; }
+.store-banner .store-naanaa { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-encre); background: #BFF0DC; }
+.store-banner-x { position: absolute; top: 8px; inset-inline-end: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: inherit; cursor: pointer; }
+.store-banner-x svg { width: 16px; height: 16px; }
+.store-badge { display: inline-block; line-height: 0; }
+@media (min-width: 768px) { .store-banner { top: auto; inset-inline: 24px auto; bottom: 24px; max-width: 380px; } }
+@keyframes store-in { from { opacity: 0; transform: translateY(-16px); } }
+@media (prefers-reduced-motion: reduce) { .store-banner { animation: none; } }
+
+/* App : écran d'ouverture (Layout). Fond crème du clip, logo en haut, accroche en bas. */
+.app-splash { display: none; }
+.splash-on .app-splash { position: fixed; inset: 0; z-index: 2147483000; display: block; background: #F9E6CC; color: var(--color-encre); transition: opacity .35s ease, transform .35s ease; }
+.splash-on body { overflow: hidden; }
+.app-splash.out { opacity: 0; transform: scale(1.04); }
+.app-splash video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.app-splash .splash-logo { position: absolute; inset-inline: 0; top: calc(env(safe-area-inset-top, 0px) + 9vh); display: flex; justify-content: center; }
+.app-splash .splash-logo svg { height: 56px; width: auto; }
+.app-splash .splash-tag { position: absolute; inset-inline: 24px; bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5vh); text-align: center; font: 800 26px/1.15 var(--font-display); letter-spacing: -.01em; }
+[dir='rtl'] .app-splash .splash-tag { font-family: var(--font-sans); font-weight: 800; font-size: 30px; }
+[data-app] .search-head .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; }
+[data-app] .search-head .chips::-webkit-scrollbar { display: none; }
