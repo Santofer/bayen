@@ -13,6 +13,7 @@ import HealthAnalysis, { nutrientLevel, LEVEL_COLOR, type NutrientLevel } from '
 import IngredientsList from '@/components/IngredientsList.tsx'
 import ProductAlternatives from '@/components/ProductAlternatives.tsx'
 import ShareButton from '@/components/ShareButton.tsx'
+import ShareScoreButton from '@/components/ShareScoreButton.tsx'
 import HalalBadge from '@/components/HalalBadge.tsx'
 import halalLogo from '@/assets/halal-logo.svg?raw'
 import PriceSection from '@/components/PriceSection.tsx'
@@ -1091,6 +1092,7 @@ const showPrices = (prices?.count ?? 0) >= PRICE_MIN_REPORTS
                 {t('nav.compare', locale)}
               </a>
               <AddToCartButton look="bar" item={cartItem} client:load />
+              {scoreTotal != null && <ShareScoreButton {...shareProps} score={scoreTotal} fill={stickerFill} word={stickerWord} image={imgFrontSrc} client:visible />}
               <ShareButton variant="icon" {...shareProps} client:load />
             </div>
           </div>
@@ -1348,6 +1350,8 @@ const showPrices = (prices?.count ?? 0) >= PRICE_MIN_REPORTS
             {t('nav.compare', locale)}
           </a>
           <AddToCartButton look="bar" item={cartItem} client:load />
+          {/* Partage du score en image (story) : la boucle WhatsApp / Instagram */}
+          {scoreTotal != null && <ShareScoreButton className="col-span-2" {...shareProps} score={scoreTotal} fill={stickerFill} word={stickerWord} image={imgFrontSrc} client:visible />}
         </div>
       </>
     )}

@@ -11,6 +11,7 @@ import BarcodeScanner from '@/components/BarcodeScanner'
 import { ScoreSticker, productTint } from '@/components/ProductCard'
 import { scanBarcode, getSessionId } from '@/lib/directus'
 import { addToHistory } from '@/lib/scan-history'
+import { countScanForReview } from '@/lib/app-review'
 import { cn } from '@/lib/utils'
 import { useLocale } from '@/lib/i18n'
 import type { Product, RiskLevel, ScanRequest } from '@/lib/types'
@@ -129,6 +130,8 @@ export default function ScanPage() {
         scan_score: total,
         score_label: score?.label ?? product.score_label ?? null,
       })
+      // App iOS : demande d'avis App Store après le 3e scan réussi (une fois par version)
+      void countScanForReview()
 
       setSheet({
         kind: 'found',
