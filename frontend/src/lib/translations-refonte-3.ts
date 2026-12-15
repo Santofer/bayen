@@ -421,5 +421,7 @@ export const refonte3 = {
   'appStore.bannerTitle':      { fr: "Bayen est sur l'App Store", ary: 'باين ولّا فـ App Store' },
   'appStore.bannerText':       { fr: "Scanne plus vite avec l'app iPhone, gratuite.", ary: 'سكاني بالزربة مع التطبيق ديال الآيفون، فابور.' },
   'appStore.close':            { fr: "Masquer l'annonce", ary: 'خبّي الإعلان' },
+  'appStore.rate':             { fr: "Laisser un avis sur l'App Store", ary: 'خلّي رأيك ف App Store' },
+  'appStore.rateSub':          { fr: 'Deux secondes pour toi, un énorme coup de main pour Bayen.', ary: 'جوج ثواني ليك، وعاونة كبيرة لباين.' },
   'splash.tagline':            { fr: 'Scanné w koulchi Bayn !', ary: 'صكاني… و كلشي باين!' },
 } as const satisfies Record<string, { fr: string; ary: string }>
