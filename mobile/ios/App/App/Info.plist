@@ -33,6 +33,20 @@
 	<string>Bayen utilise la caméra pour scanner le code-barres des produits et lire leur étiquette.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Bayen ouvre ta galerie seulement pour la photo que tu choisis : un plat à estimer ou l’emballage d’un produit.</string>
+	<!-- Mesure des installs venues des pubs Meta (Facebook / Instagram) : identifiants SKAdNetwork
+	     de Meta. Aucun SDK ni suivi dans l'app : Apple renvoie à Meta des chiffres agrégés et anonymes.
+	     Le SDK Meta reste à brancher (voir app-store/PLAN-LANCEMENT.md, « Mesure des installs »). -->
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>v9wttpbfk9.skadnetwork</string>
+		</dict>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>n38lu8286q.skadnetwork</string>
+		</dict>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

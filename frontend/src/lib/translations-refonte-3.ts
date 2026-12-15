@@ -411,4 +411,7 @@ export const refonte3 = {
   'account.deleteConfirm':     { fr: 'Supprimer définitivement ton compte ? Ton journal repas et tes points seront effacés. Les fiches et prix que tu as partagés restent, sans ton nom.', ary: 'تمسح الحساب ديالك نهائيا؟ غادي يتمسح الجورنال ديال الماكلة والنقط ديالك. البطاقات والأثمنة اللي شاركتي كيبقاو، بلا سميتك.' },
   'account.deleteFailed':      { fr: 'La suppression a échoué. Écris-nous à contact@n0.ma.', ary: 'ما تمسحش الحساب. كتب لينا ف contact@n0.ma.' },
   'nav.privacy':               { fr: 'Confidentialité', ary: 'الخصوصية' },
+  // ── Partage du score en image (story 1080×1920, ShareScoreButton) ──
+  'shareScore.button':         { fr: 'Partager ce score', ary: 'بارطاجي هاد النقطة' },
+  'shareScore.tagline':        { fr: "Scanne avant d'acheter", ary: 'سكاني قبل ما تشري' },
 } as const satisfies Record<string, { fr: string; ary: string }>
