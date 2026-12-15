@@ -1088,8 +1088,9 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
 [data-app] .band .topbar {
   position: fixed; inset: 0 0 auto; z-index: 47;
   padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 4px;
-  background: var(--band, var(--color-menthe)); border-bottom: 2px solid var(--color-encre);
+  background: var(--band, var(--color-menthe)); border-bottom: 2px solid transparent; transition: border-color .15s;
 }
+[data-app].app-scrolled .band .topbar { border-bottom-color: var(--color-encre); }
 /* 3) recherche : barre + champ + puces de filtres restent ensemble en haut */
 [data-app] .search-head:has(> .topbar) {
   position: sticky; top: 0; z-index: 47; display: grid; gap: 10px;
@@ -1097,8 +1098,13 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
   max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
   background: color-mix(in srgb, var(--color-background) 92%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border-bottom: 2px solid var(--color-line);
+  border-bottom: 2px solid transparent;
 }
+/* page défilée : la recherche se replie (barre, champ, filtres sur une ligne) et laisse la place aux résultats */
+[data-app].app-scrolled .search-head:has(> .topbar) { border-bottom-color: var(--color-line); gap: 6px; padding-bottom: 8px; }
+[data-app].app-scrolled .search-head .uni-tabs, [data-app].app-scrolled .search-head .sort-row { display: none; }
+[data-app].app-scrolled .search-head .topbar { padding-top: 6px; }
+[data-app].app-scrolled .search-head .topbar h1 { font-size: 20px; }
 .search-head { display: contents; }
 [data-app] .search-head:has(> .topbar) { display: grid; }
 
@@ -1125,3 +1131,7 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
 [dir='rtl'] .app-splash .splash-tag { font-family: var(--font-sans); font-weight: 800; font-size: 30px; }
 [data-app] .search-head .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; }
 [data-app] .search-head .chips::-webkit-scrollbar { display: none; }
+
+/* App : clavier ouvert (classe posée par Layout) → la barre d'onglets s'efface, elle cachait le champ en cours de saisie */
+[data-app].kb-open .tabbar { display: none; }
+[data-app].kb-open body { padding-bottom: 16px; }

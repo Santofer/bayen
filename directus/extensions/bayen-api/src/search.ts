@@ -45,6 +45,9 @@ const SORTS: Record<string, string> = {
 
 const CODE_RE = /^E\d{3,4}[A-Z]?$/
 
+// Fiches pas encore identifiées (« Produit sans nom ») toujours après les autres, quel que soit le tri
+const UNNAMED_LAST = `(COALESCE(TRIM(name_fr), '') IN ('', 'Produit sans nom'))`
+
 export function registerSearchEndpoint(router: Router, context: EndpointContext) {
   router.get('/search-products', async (req: Request, res) => {
     const knex = context.database as KnexLike
@@ -146,7 +149,7 @@ export function registerSearchEndpoint(router: Router, context: EndpointContext)
 
       const [rowsRes, countRes] = await Promise.all([
         knex.raw(
-          `SELECT ${fields} FROM products WHERE ${whereSql} ORDER BY ${sort} LIMIT ${limit} OFFSET ${offset}`,
+          `SELECT ${fields} FROM products WHERE ${whereSql} ORDER BY ${UNNAMED_LAST}, ${sort} LIMIT ${limit} OFFSET ${offset}`,
           bind,
         ),
         knex.raw(`SELECT COUNT(*)::int AS n FROM products WHERE ${whereSql}`, bind),

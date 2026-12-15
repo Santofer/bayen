@@ -103,10 +103,17 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
         if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
         var root = document.documentElement;
         root.setAttribute('data-app', 'ios');
-        // écran d'ouverture (Naânaa qui danse) : une fois par lancement, prend le relais de l'écran natif
-        try { if (!sessionStorage.getItem('bayen_splash')) { sessionStorage.setItem('bayen_splash', '1'); root.classList.add('splash-on'); } } catch (e) {}
         // l'accueil de l'app regroupe toutes les fonctions (pages/app.astro) au lieu de l'accueil du site
         if (location.pathname === '/') { location.replace('/app/' + location.search); return; }
+        // écran d'ouverture (Naânaa qui danse) : une fois par lancement, prend le relais de l'écran natif ;
+        // compte aussi les lancements (demande d'avis, lib/app-review.ts)
+        try {
+          if (!sessionStorage.getItem('bayen_splash')) {
+            sessionStorage.setItem('bayen_splash', '1');
+            root.classList.add('splash-on');
+            localStorage.setItem('bayen_app_opens', String(Number(localStorage.getItem('bayen_app_opens') || 0) + 1));
+          }
+        } catch (e) {}
         // pas de zoom sur les champs ni au pincement : comportement d'une app
         var vp = document.querySelector('meta[name="viewport"]');
         if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
@@ -144,6 +151,30 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
           } catch (e) {}
           call('SplashScreen', 'hide', { fadeOutDuration: 200 });
           call('Keyboard', 'setAccessoryBarVisible', { isVisible: false });
+          // page défilée : hystérésis (120 px pour replier, 10 px pour déplier) pour que le repli
+          // de la recherche, qui raccourcit la page, ne fasse pas clignoter la barre
+          var ticking = false;
+          function onScroll() {
+            if (ticking) return; ticking = true;
+            requestAnimationFrame(function () {
+              ticking = false;
+              var y = window.scrollY;
+              if (y > 120) root.classList.add('app-scrolled'); else if (y < 10) root.classList.remove('app-scrolled');
+            });
+          }
+          window.addEventListener('scroll', onScroll, { passive: true });
+          // clavier (plugin Keyboard, événements sur window) : barre d'onglets masquée et champ ramené à l'écran
+          function focused() {
+            var el = document.activeElement;
+            while (el && el.shadowRoot && el.shadowRoot.activeElement) el = el.shadowRoot.activeElement;
+            return el;
+          }
+          window.addEventListener('keyboardWillShow', function () { root.classList.add('kb-open'); });
+          window.addEventListener('keyboardDidShow', function () {
+            var el = focused();
+            if (el && el !== document.body && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          });
+          window.addEventListener('keyboardWillHide', function () { root.classList.remove('kb-open'); });
           statusBar();
           new MutationObserver(statusBar).observe(root, { attributes: true, attributeFilter: ['class'] });
         }

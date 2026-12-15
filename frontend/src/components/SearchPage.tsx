@@ -109,85 +109,9 @@ const RISK_DOT = { banned_ma: 'var(--color-tomate)', avoid: '#FFA24D', limited: 
 // Helpers pour construire la requête Directus
 // ────────────────────────────────────────────────────────────────
 
-function buildQueryParams(filters: Filters, offset: number): string {
-  const params = new URLSearchParams()
-
-  // Filtre status obligatoire + univers alimentaire (la beauté passe par l'endpoint custom)
-  params.set('filter[status][_eq]', 'published')
-  params.set('filter[product_type][_eq]', 'food')
-
-  // Recherche texte
-  if (filters.query.trim()) {
-    const q = filters.query.trim()
-    // On utilise _or sur name_fr, brand et barcode
-    params.set('filter[_or][0][name_fr][_icontains]', q)
-    params.set('filter[_or][1][brand][_icontains]', q)
-    params.set('filter[_or][2][barcode][_eq]', q)
-  }
-
-  // Catégorie
-  if (filters.categoryId !== null) {
-    params.set('filter[category_id][_eq]', String(filters.categoryId))
-  }
-
-  // Score minimum
-  if (filters.scoreMin > 0) {
-    params.set('filter[scan_score][_gte]', String(filters.scoreMin))
-  }
-
-  // Nutri-Score
-  if (filters.nutriscoreGrades.length > 0) {
-    filters.nutriscoreGrades.forEach((grade, i) => {
-      params.set(`filter[nutriscore_grade][_in][${i}]`, grade)
-    })
-  }
-
-  // Sans additifs à éviter — on filtre les produits sans additifs ou avec liste vide
-  if (filters.noAdditives) {
-    params.set('filter[additives][_null]', 'true')
-  }
-
-  // Halal
-  if (filters.halal) {
-    params.set('filter[is_halal][_eq]', 'true')
-  }
-
-  // Bio
-  if (filters.bio) {
-    params.set('filter[is_organic][_eq]', 'true')
-  }
-
-  // Sucres (diabète) : taux connu ET sous le seuil — jamais les fiches sans donnée
-  if (filters.sugarMax !== null) {
-    params.set('filter[sugars][_lte]', String(filters.sugarMax))
-    params.set('filter[sugars][_nnull]', 'true')
-  }
-
-  // Protéines (sportifs) : taux connu ET au-dessus du seuil
-  if (filters.proteinMin !== null) {
-    params.set('filter[proteins][_gte]', String(filters.proteinMin))
-    params.set('filter[proteins][_nnull]', 'true')
-  }
-
-  // Tri — Postgres range les NULL en tête d'un tri décroissant : sans ce filtre,
-  // « meilleur score » commencerait par les fiches non notées
-  params.set('sort', filters.sort)
-  if (filters.sort === '-scan_score' && filters.scoreMin === 0) params.set('filter[scan_score][_nnull]', 'true')
-
-  // Pagination
-  params.set('limit', String(PAGE_SIZE))
-  params.set('offset', String(offset))
-
-  // Méta pour savoir s'il reste des résultats
-  params.set('meta', 'filter_count')
-
-  return params.toString()
-}
-
 /**
- * Params pour l'endpoint custom /bayen-api/search-products — requis dès
- * qu'une exclusion d'additifs est active (le champ JSON `additives` ne
- * supporte pas _ncontains via l'API items standard).
+ * Params de l'endpoint /bayen-api/search-products (SQL) : seul chemin de recherche, il gère
+ * l'exclusion d'additifs, le garde-fou protéines et range les « Produit sans nom » en dernier.
  */
 function buildCustomParams(filters: Filters, offset: number): string {
   const p = new URLSearchParams()
@@ -310,11 +234,9 @@ export default function SearchPage({ initialUniverse, initialCosmeticCategory, s
     async (currentOffset: number, append: boolean) => {
       const requestId = ++requestRef.current
       const filtersWithDebouncedQuery = { ...filters, query: debouncedQuery }
-      // Exclusion d'additifs active ou univers beauté → endpoint custom SQL (voir buildCustomParams)
-      // (le filtre protéines aussi : sa garde-fou d'énergie est en SQL)
-      const url = filtersWithDebouncedQuery.excludeAdditives.length > 0 || filtersWithDebouncedQuery.universe === 'cosmetic' || filtersWithDebouncedQuery.proteinMin !== null
-        ? `${DIRECTUS_URL}/bayen-api/search-products?${buildCustomParams(filtersWithDebouncedQuery, currentOffset)}`
-        : `${DIRECTUS_URL}/items/products?${buildQueryParams(filtersWithDebouncedQuery, currentOffset)}`
+      // Endpoint SQL (voir buildCustomParams) : exclusion d'additifs, garde-fou protéines,
+      // et fiches « Produit sans nom » toujours en bas de liste
+      const url = `${DIRECTUS_URL}/bayen-api/search-products?${buildCustomParams(filtersWithDebouncedQuery, currentOffset)}`
 
       if (append) {
         setLoadingMore(true)
@@ -581,7 +503,7 @@ export default function SearchPage({ initialUniverse, initialCosmeticCategory, s
         </form>
 
         {/* Univers (C23) : Alimentation | Beauté — deux bases, deux scores, jamais mélangés */}
-        <div className="flex gap-1.5 rounded-full border-2 border-line bg-card p-1" role="tablist">
+        <div className="uni-tabs flex gap-1.5 rounded-full border-2 border-line bg-card p-1" role="tablist">
           {(['food', 'cosmetic'] as const).map((u) => (
             <button
               key={u}
@@ -746,7 +668,7 @@ export default function SearchPage({ initialUniverse, initialCosmeticCategory, s
         )}
 
         {/* Compteur de résultats + tri */}
-        <div className="flex items-center justify-between gap-3 text-[13px] md:col-span-2">
+        <div className="sort-row flex items-center justify-between gap-3 text-[13px] md:col-span-2">
           <span className="muted">
             {!loading && totalCount > 0 && (
               <b className="text-foreground">
