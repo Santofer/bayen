@@ -213,8 +213,10 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
       <div class="splash-scene">
         <svg class="splash-vapeur" viewBox="0 0 60 90"><path d="M18 86c-8-12 8-18 0-32s6-22 2-34" /><path d="M32 86c-8-12 8-18 0-32s6-22 2-34" /><path d="M46 86c-8-12 8-18 0-32s6-22 2-34" /></svg>
       </div>
-      <div class="splash-logo"><Logo variant={locale === 'ary' ? 'arabe' : 'wordmark'} label="" /></div>
-      <p class="splash-tag">{t('splash.tagline', locale)}</p>
+      <div class="splash-head">
+        <div class="splash-logo"><Logo variant={locale === 'ary' ? 'arabe' : 'wordmark'} label="" /></div>
+        <p class="splash-tag">{t('splash.tagline', locale)}</p>
+      </div>
     </div>
     <script is:inline>
       (function () {

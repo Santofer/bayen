@@ -1133,12 +1133,13 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
 @keyframes vapeur { 0% { opacity: 0; transform: translateY(14px) scaleY(.7); } 30% { opacity: .85; } 100% { opacity: 0; transform: translateY(-18px) scaleY(1.1); } }
 @media (prefers-reduced-motion: reduce) { .app-splash .splash-vapeur { display: none; } }
 /* même place et même style que le logo de l'écran natif (mobile/splash/splash.html) */
-.app-splash .splash-logo { position: absolute; left: 50%; top: 16%; width: 67vw; max-width: 340px; transform: translateX(-50%) rotate(-4deg); color: var(--color-menthe); filter: drop-shadow(5px 5px 0 #1B1B1B); }
+.app-splash .splash-head { position: absolute; inset-inline: 0; top: 16%; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.app-splash .splash-logo { width: 67vw; max-width: 340px; transform: rotate(-4deg); color: var(--color-menthe); filter: drop-shadow(5px 5px 0 #1B1B1B); }
 .app-splash .splash-logo svg { width: 100%; height: auto; display: block; overflow: visible; }
 .app-splash .splash-logo svg path { stroke: #1B1B1B; stroke-width: 34; paint-order: stroke; stroke-linejoin: round; }
-.app-splash .splash-tag { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 3.5vh); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); padding: 10px 20px; border: 2.5px solid #1B1B1B; border-radius: 999px; background: #FFF8EC; box-shadow: 4px 4px 0 #1B1B1B; text-align: center; font: 800 20px/1.15 var(--font-display); letter-spacing: -.01em; opacity: 0; animation: splash-tag .5s .25s ease-out forwards; }
+.app-splash .splash-tag { max-width: calc(100vw - 40px); padding: 10px 20px; border: 2.5px solid #1B1B1B; border-radius: 999px; background: #FFF8EC; box-shadow: 4px 4px 0 #1B1B1B; text-align: center; font: 800 20px/1.15 var(--font-display); letter-spacing: -.01em; opacity: 0; animation: splash-tag .5s .25s ease-out forwards; }
 [dir='rtl'] .app-splash .splash-tag { font-family: var(--font-sans); font-weight: 800; font-size: 24px; }
-@keyframes splash-tag { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes splash-tag { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 [data-app] .search-head .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; }
 [data-app] .search-head .chips::-webkit-scrollbar { display: none; }
 
