@@ -1121,14 +1121,25 @@ html.is-scrolling ::-webkit-scrollbar-thumb,
 
 /* App : écran d'ouverture (Layout). Fond crème du clip, logo en haut, accroche en bas. */
 .app-splash { display: none; }
-.splash-on .app-splash { position: fixed; inset: 0; z-index: 2147483000; display: block; background: #F9E6CC; color: var(--color-encre); transition: opacity .35s ease, transform .35s ease; }
+.splash-on .app-splash { position: fixed; inset: 0; z-index: 2147483000; display: block; overflow: hidden; background: #F5C94A; color: var(--color-encre); transition: opacity .35s ease, transform .35s ease; }
 .splash-on body { overflow: hidden; }
 .app-splash.out { opacity: 0; transform: scale(1.04); }
-.app-splash video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.app-splash .splash-logo { position: absolute; inset-inline: 0; top: calc(env(safe-area-inset-top, 0px) + 9vh); display: flex; justify-content: center; }
-.app-splash .splash-logo svg { height: 56px; width: auto; }
-.app-splash .splash-tag { position: absolute; inset-inline: 24px; bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5vh); text-align: center; font: 800 26px/1.15 var(--font-display); letter-spacing: -.01em; }
-[dir='rtl'] .app-splash .splash-tag { font-family: var(--font-sans); font-weight: 800; font-size: 30px; }
+/* scène 9:16 « en couverture », calée en bas : la vapeur, placée en % de la scène, reste sur le verre quel que soit l'écran */
+.app-splash .splash-scene { position: absolute; left: 50%; bottom: 0; width: max(100vw, 56.25vh); aspect-ratio: 9 / 16; transform: translateX(-50%); background: url('/splash/scene.webp') center / cover; }
+.app-splash .splash-vapeur { position: absolute; left: 75%; top: 52.5%; width: 7%; transform: translateX(-50%); overflow: visible; }
+.app-splash .splash-vapeur path { fill: none; stroke: #FFF8EC; stroke-width: 4; stroke-linecap: round; opacity: 0; animation: vapeur 2.4s ease-out infinite; }
+.app-splash .splash-vapeur path:nth-child(2) { animation-delay: .8s; }
+.app-splash .splash-vapeur path:nth-child(3) { animation-delay: 1.6s; }
+@keyframes vapeur { 0% { opacity: 0; transform: translateY(14px) scaleY(.7); } 30% { opacity: .85; } 100% { opacity: 0; transform: translateY(-18px) scaleY(1.1); } }
+@media (prefers-reduced-motion: reduce) { .app-splash .splash-vapeur { display: none; } }
+/* même place et même style que le logo de l'écran natif (mobile/splash/splash.html) */
+.app-splash .splash-head { position: absolute; inset-inline: 0; top: 16%; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.app-splash .splash-logo { width: 67vw; max-width: 340px; transform: rotate(-4deg); color: var(--color-menthe); filter: drop-shadow(5px 5px 0 #1B1B1B); }
+.app-splash .splash-logo svg { width: 100%; height: auto; display: block; overflow: visible; }
+.app-splash .splash-logo svg path { stroke: #1B1B1B; stroke-width: 34; paint-order: stroke; stroke-linejoin: round; }
+.app-splash .splash-tag { max-width: calc(100vw - 40px); padding: 10px 20px; border: 2.5px solid #1B1B1B; border-radius: 999px; background: #FFF8EC; box-shadow: 4px 4px 0 #1B1B1B; text-align: center; font: 800 20px/1.15 var(--font-display); letter-spacing: -.01em; opacity: 0; animation: splash-tag .5s .25s ease-out forwards; }
+[dir='rtl'] .app-splash .splash-tag { font-family: var(--font-sans); font-weight: 800; font-size: 24px; }
+@keyframes splash-tag { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 [data-app] .search-head .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; }
 [data-app] .search-head .chips::-webkit-scrollbar { display: none; }
 

@@ -111,6 +111,9 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
           if (!sessionStorage.getItem('bayen_splash')) {
             sessionStorage.setItem('bayen_splash', '1');
             root.classList.add('splash-on');
+            // scène chargée avant de retirer l'écran natif (même image) : pas d'éclair vide entre les deux
+            var im = new Image(); im.src = '/splash/scene.webp';
+            window.bayenSplash = im.decode ? im.decode().catch(function () {}) : null;
             localStorage.setItem('bayen_app_opens', String(Number(localStorage.getItem('bayen_app_opens') || 0) + 1));
           }
         } catch (e) {}
@@ -149,7 +152,9 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
               if (p) p.then(function (r) { if (r && r.url) openLink(r.url); });
             }
           } catch (e) {}
-          call('SplashScreen', 'hide', { fadeOutDuration: 200 });
+          var hide = function () { call('SplashScreen', 'hide', { fadeOutDuration: 200 }); };
+          if (window.bayenSplash) { Promise.race([window.bayenSplash, new Promise(function (r) { setTimeout(r, 1200); })]).then(hide); }
+          else hide();
           call('Keyboard', 'setAccessoryBarVisible', { isVisible: false });
           // page défilée : hystérésis (120 px pour replier, 10 px pour déplier) pour que le repli
           // de la recherche, qui raccourcit la page, ne fasse pas clignoter la barre
@@ -202,29 +207,33 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
     <script is:inline defer src="https://umami.n0.ma/script.js" data-website-id="0d7f39e8-44c0-4ec7-bcbc-01ad7917a368"></script>
   </head>
   <body class:list={["min-h-screen bg-background font-sans antialiased overflow-x-hidden", universe === 'beauty' && 'univ-beauty', universe === 'protein' && 'univ-protein']}>
-    <!-- App : écran d'ouverture (extrait de la vidéo de lancement + logo + accroche), masqué hors de l'app -->
+    <!-- App : écran d'ouverture (scène riso fixe, même cadrage que l'écran natif mobile/splash) + accroche ;
+         seule animation : la vapeur du verre de thé, qui tient lieu de chargement. Masqué hors de l'app -->
     <div class="app-splash" aria-hidden="true">
-      <video muted playsinline preload="auto" poster="/splash/naanaa-danse.jpg" src="/splash/naanaa-danse.mp4"></video>
-      <div class="splash-logo"><Logo variant={locale === 'ary' ? 'arabe' : 'wordmark'} label="" /></div>
-      <p class="splash-tag">{t('splash.tagline', locale)}</p>
+      <div class="splash-scene">
+        <svg class="splash-vapeur" viewBox="0 0 60 90"><path d="M18 86c-8-12 8-18 0-32s6-22 2-34" /><path d="M32 86c-8-12 8-18 0-32s6-22 2-34" /><path d="M46 86c-8-12 8-18 0-32s6-22 2-34" /></svg>
+      </div>
+      <div class="splash-head">
+        <div class="splash-logo"><Logo variant={locale === 'ary' ? 'arabe' : 'wordmark'} label="" /></div>
+        <p class="splash-tag">{t('splash.tagline', locale)}</p>
+      </div>
     </div>
     <script is:inline>
       (function () {
         var root = document.documentElement;
         if (!root.classList.contains('splash-on')) return;
-        var el = document.querySelector('.app-splash'), v = el && el.querySelector('video'), done = false;
+        var el = document.querySelector('.app-splash'), done = false, t0 = Date.now();
         function end() {
           if (done) return; done = true;
           el.classList.add('out');
-          setTimeout(function () { root.classList.remove('splash-on'); if (v) v.removeAttribute('src'); }, 380);
+          setTimeout(function () { root.classList.remove('splash-on'); }, 380);
         }
         if (!el) return root.classList.remove('splash-on');
         el.addEventListener('click', end);
-        if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          v.addEventListener('ended', end);
-          var p = v.play(); if (p && p.catch) p.catch(function () { setTimeout(end, 1400); });
-        }
-        setTimeout(end, 3000); // garde-fou : jamais plus de 3 s
+        // la page est prête : on laisse l'accroche se lire (1,6 s au moins), jamais plus de 3 s
+        function loaded() { setTimeout(end, Math.max(0, 1600 - (Date.now() - t0))); }
+        if (document.readyState === 'complete') loaded(); else window.addEventListener('load', loaded);
+        setTimeout(end, 3000);
       })();
     </script>
     {!hideNav && (
