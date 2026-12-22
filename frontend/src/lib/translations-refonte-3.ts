@@ -423,7 +423,7 @@ export const refonte3 = {
   'appStore.close':            { fr: "Masquer l'annonce", ary: 'خبّي الإعلان' },
   'appStore.rate':             { fr: "Laisser un avis sur l'App Store", ary: 'خلّي رأيك ف App Store' },
   'appStore.rateSub':          { fr: 'Deux secondes pour toi, un énorme coup de main pour Bayen.', ary: 'جوج ثواني ليك، وعاونة كبيرة لباين.' },
-  'splash.tagline':            { fr: 'Scanné w koulchi Bayn !', ary: 'صكاني… و كلشي باين!' },
+  'splash.tagline':            { fr: 'Scanné w koulchi bayen !', ary: 'صكاني… و كلشي باين!' },
   // ── Page /telecharger (cible des pubs Meta) ──
   'dl.kicker':                 { fr: 'App iPhone gratuite', ary: 'تطبيق آيفون فابور' },
   'dl.title':                  { fr: 'Scanne. Tout est clair.', ary: 'صكاني… و كلشي باين.' },
