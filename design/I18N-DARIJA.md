@@ -36,7 +36,7 @@ Ne PAS éditer `translations.ts` ni les fichiers des autres lots.
 - Darija marocaine en écriture arabe, comme les traductions existantes (lire 30 entrées de
   `translations.ts` pour le ton) : « ما كافيينش المعطيات باش نحسبو »,  « عاوننا »,  « ديال ».
   Pas d'arabe classique guindé (« دون المستوى », « يرجى ») : du parler marocain, naturel, simple.
-- Tutoiement (impératif singulier : « سكاني »، « قلّب »، « صوّر »).
+- Tutoiement (impératif singulier : « صكاني »، « قلّب »، « صوّر »).
 - Naânaa = « نعناعة ». Bayen = « بيّن » dans une phrase, la marque latine « Bayen » dans les logos.
 - Garder en latin : Nutri-Score, NOVA, INCI, codes E (E322), unités (g, kcal, kJ, ml, DH), noms
   de marques et de produits, sigles (OFF, IA → « الذكاء الاصطناعي » ou « IA » selon la place).

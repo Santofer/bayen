@@ -13,9 +13,9 @@ export const privacy = {
   'privacy.s1.p1': { fr: 'Bayen est édité par N0 (Casablanca, Maroc). Pour toute question sur tes données : contact@n0.ma.', ary: 'باين كيديرو N0 (الدار البيضاء، المغرب). أي سؤال على المعطيات ديالك: contact@n0.ma.' },
 
   'privacy.s2.h':  { fr: 'Sans compte', ary: 'بلا حساب' },
-  'privacy.s2.p1': { fr: 'Tu peux scanner, chercher et comparer sans compte. On enregistre alors le code-barres scanné avec un identifiant de session aléatoire, sans nom, sans e-mail, sans position.', ary: 'تقدر تسكاني، تقلّب وتقارن بلا حساب. كنسجلو غير الكود بار اللي سكانيتي مع رقم ديال الجلسة عشوائي، بلا سمية، بلا إيميل، بلا بلاصة.' },
+  'privacy.s2.p1': { fr: 'Tu peux scanner, chercher et comparer sans compte. On enregistre alors le code-barres scanné avec un identifiant de session aléatoire, sans nom, sans e-mail, sans position.', ary: 'تقدر تصكاني، تقلّب وتقارن بلا حساب. كنسجلو غير الكود بار اللي صكانيتي مع رقم ديال الجلسة عشوائي، بلا سمية، بلا إيميل، بلا بلاصة.' },
   'privacy.s2.p2': { fr: 'La mesure d’audience (Umami, hébergé par nos soins) ne dépose aucun cookie et ne suit personne d’un site à l’autre. Pas de publicité, pas de traceur tiers, aucune donnée vendue.', ary: 'الإحصائيات (Umami، مستضافة عندنا) ما كتحطش كوكيز وما كتبّع حتى واحد من سيت لسيت. لا إشهار، لا تتبع ديال الآخرين، وحتى معلومة ما كتباع.' },
-  'privacy.s2.p3': { fr: 'Ton historique de scans, ton panier, ton thème et ta langue restent sur ton téléphone.', ary: 'التاريخ ديال السكانات، الپانيي، الثيم واللغة كيبقاو ف التيليفون ديالك.' },
+  'privacy.s2.p3': { fr: 'Ton historique de scans, ton panier, ton thème et ta langue restent sur ton téléphone.', ary: 'التاريخ ديال الصكانات، الپانيي، الثيم واللغة كيبقاو ف التيليفون ديالك.' },
 
   'privacy.s3.h':  { fr: 'Avec un compte', ary: 'بالحساب' },
   'privacy.s3.p1': { fr: 'Le compte sert à gagner des points et à garder ton journal repas. On conserve ton e-mail, ton prénom (facultatif), tes points, tes contributions et les repas que tu ajoutes au journal.', ary: 'الحساب كيخليك تربح النقط وتحفظ الجورنال ديال الماكلة. كنحفظو الإيميل، السمية (إلا بغيتي)، النقط، المساهمات ديالك والماكلات اللي زدتي ف الجورنال.' },
