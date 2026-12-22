@@ -9,7 +9,11 @@ import PageHero from '@/components/PageHero.astro'
 import AppStoreBadge from '@/components/AppStoreBadge.astro'
 import { getLocale, t } from '@/lib/i18n'
 
-const locale = getLocale(Astro.cookies?.get('bayen_locale')?.value ?? null)
+// ?lang=ary (pubs en darija) : première visite ouverte en darija ; une langue déjà choisie reste prioritaire
+const adDarija = Astro.url.searchParams.get('lang') === 'ary' && !Astro.cookies.has('bayen_locale')
+if (adDarija) Astro.cookies.set('bayen_locale', 'ary', { path: '/', maxAge: 31536000, sameSite: 'lax' })
+
+const locale = getLocale(Astro.cookies.get('bayen_locale')?.value ?? null)
 
 // Jeton de campagne : lettres, chiffres, _ et - seulement (il finit dans une URL Apple)
 const ctParam = Astro.url.searchParams.get('ct') ?? ''
@@ -28,6 +32,7 @@ const FEATURES = [
   path="/telecharger"
   mobileTopbar={false}
 >
+  {adDarija && <script is:inline>try { localStorage.setItem('bayen_locale', 'ary') } catch (e) {}</script>}
   <PageHero
     tone="citron"
     mascot="scan"
