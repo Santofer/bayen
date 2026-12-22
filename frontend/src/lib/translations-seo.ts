@@ -41,9 +41,9 @@ export const seo = {
   // ── Rayons (/categories/<slug>) ──────────────────────────────────
   'seo.cat.title':      { fr: '{cat} au Maroc : score de {n} produits', ary: '{cat} فالمغرب: نقطة {n} منتوج' },
   'seo.cat.page':       { fr: 'page {n}', ary: 'صفحة {n}' },
-  'seo.cat.desc':       { fr: 'Rayon {cat} au Maroc : {n} produits notés avec le score Bayen, Nutri-Score, NOVA et additifs, du plus scanné au moins scanné.', ary: 'رايون {cat} فالمغرب: {n} منتوج بنقطة Bayen، نوتري سكور، NOVA والإضافات، من الأكثر سكان للأقل.' },
+  'seo.cat.desc':       { fr: 'Rayon {cat} au Maroc : {n} produits notés avec le score Bayen, Nutri-Score, NOVA et additifs, du plus scanné au moins scanné.', ary: 'رايون {cat} فالمغرب: {n} منتوج بنقطة Bayen، نوتري سكور، NOVA والإضافات، من الأكثر صكان للأقل.' },
   'seo.cat.median':     { fr: 'Score médian {m}/100.', ary: 'النقطة الوسطى {m}/100.' },
-  'cat.intro.count':    { fr: '{n} produits dans ce rayon, du plus scanné au moins scanné.', ary: '{n} منتوج ف هاد الرايون، من الأكثر سكان للأقل.' },
+  'cat.intro.count':    { fr: '{n} produits dans ce rayon, du plus scanné au moins scanné.', ary: '{n} منتوج ف هاد الرايون، من الأكثر صكان للأقل.' },
   'cat.intro.median':   { fr: 'Score Bayen médian : {m}/100 sur {k} produits notés.', ary: 'نقطة Bayen الوسطى: {m}/100 على {k} منتوج متنقّط.' },
   'cat.intro.nova4':    { fr: '{p} % sont ultra-transformés (NOVA 4).', ary: '{p}% منهم محوّلين بزاف (NOVA 4).' },
   'cat.prev':           { fr: 'Page précédente', ary: 'الصفحة اللي قبل' },

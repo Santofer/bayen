@@ -83,7 +83,7 @@ Avec ces deux valeurs, la version suivante de l'app ajoutera : `FacebookAppID`, 
   (pas d'intérêts : à ce budget, ils ne font que renchérir).
 - **Budget** : 50 MAD/jour.
 - **Pubs** : les 3 vidéos (`ad-6s`, `ad-15s`, `ad-scores-15s`) dans le même ensemble.
-  Texte principal en darija, 1 ligne : « سكاني… و كلشي باين. Bayen كيعطيك النقطة ديال كل منتوج ف 3 ثواني. فابور. »
+  Texte principal en darija, 1 ligne : « صكاني… و كلشي باين. Bayen كيعطيك النقطة ديال كل منتوج ف 3 ثواني. فابور. »
   Variante FR : « Scanne, et tout devient clair. La note santé de tes courses en 3 secondes. Gratuit. »
 - **Placements** : automatiques (Reels et Stories prendront l'essentiel ; les vidéos sont en 9:16).
 - **Ne rien toucher pendant 7 jours.** Au jour 8, couper la vidéo la plus chère par installation si l'écart est ≥ 2×.

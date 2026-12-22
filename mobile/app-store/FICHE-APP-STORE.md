@@ -72,9 +72,9 @@ nutriscore,additifs,code-barres,calories,halal,maroc,darija,cosmétique,ingrédi
 
 Ajouter la localisation « Arabe » dans App Store Connect :
 
-- Nom : **باين : سكانر الماكلة** (20)
+- Nom : **باين : صكانر الماكلة** (20)
 - Sous-titre : **النقطة ديال الصحة، الإضافات** (27)
-- Texte promotionnel : سكاني المنتوجات ف السوبرماركي وشوف النقطة ديال الصحة ف 3 ثواني. الإضافات، السكر، الملحة، التجميل والماكلة: باين، كيبان. فابور.
+- Texte promotionnel : صكاني المنتوجات ف السوبرماركي وشوف النقطة ديال الصحة ف 3 ثواني. الإضافات، السكر، الملحة، التجميل والماكلة: باين، كيبان. فابور.
 - Mots-clés : `نوتريسكور,إضافات,كالوري,حلال,المغرب,الدارجة,كود بار,تجميل,بروتين,صحة`
 - Description : reprendre la description française (Apple accepte une description en français dans la fiche arabe), ou la faire traduire.
 

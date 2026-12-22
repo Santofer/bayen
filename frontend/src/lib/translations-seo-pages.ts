@@ -5,8 +5,8 @@
  * Aucun chiffre non mesuré, jamais « sans pub » (règles éditoriales du client).
  */
 export const seoPages = {
-  'seo.home.title':      { fr: 'Application Bayen : scanne et note tes produits au Maroc', ary: 'تطبيق باين: سكاني ونقّط المنتوجات ديالك فالمغرب' },
-  'seo.home.desc':       { fr: 'Application gratuite : scanne un produit, vois son score sur 100, ses additifs et des alternatives. Alimentation, beauté et repas au Maroc.', ary: 'تطبيق فابور: سكاني منتوج، شوف النقطة ديالو على 100، الإضافات اللي فيه والبدائل. الماكلة، التجميل والوجبات فالمغرب.' },
+  'seo.home.title':      { fr: 'Application Bayen : scanne et note tes produits au Maroc', ary: 'تطبيق باين: صكاني ونقّط المنتوجات ديالك فالمغرب' },
+  'seo.home.desc':       { fr: 'Application gratuite : scanne un produit, vois son score sur 100, ses additifs et des alternatives. Alimentation, beauté et repas au Maroc.', ary: 'تطبيق فابور: صكاني منتوج، شوف النقطة ديالو على 100، الإضافات اللي فيه والبدائل. الماكلة، التجميل والوجبات فالمغرب.' },
   'seo.beauty.title':    { fr: 'Cosmétiques au Maroc : score beauté et liste INCI | Bayen', ary: 'التجميل فالمغرب: نقطة الجمال ولائحة INCI | Bayen' },
   'seo.beauty.desc':     { fr: 'Crèmes, shampooings, savons, dentifrices : la liste INCI comparée aux listes officielles. Interdits, allergènes, perturbateurs endocriniens suspectés.', ary: 'كريمات، شامبوان، صابون، معجون السنان: لائحة INCI مقارنة مع اللوائح الرسمية. المواد الممنوعة، مسببات الحساسية والمخلات الهرمونية المشكوك فيها.' },
   'seo.protein.title':   { fr: 'Produits les plus riches en protéines au Maroc | Bayen', ary: 'المنتوجات اللي فيها كثر بروتين فالمغرب | Bayen' },

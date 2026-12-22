@@ -6,7 +6,7 @@ export const refonte1 = {
   // ── Accueil ─────────────────────────────────────────────────
   'home.eyebrow':             { fr: 'Le comparateur alimentaire et beauté du Maroc', ary: 'المقارن ديال الماكلة والتجميل فالمغرب' },
   'home.heroTitle':           { fr: 'Ce que tu manges, enfin clair.', ary: 'داكشي اللي كتاكل، دابا باين.' },
-  'home.heroLeadMobile':      { fr: 'Scanne un produit : score, additifs, prix moyens et meilleures alternatives, en 3 secondes.', ary: 'سكاني منتوج: النقطة، الإضافات، الأثمنة المتوسطة وأحسن البدائل، ف 3 ثواني.' },
+  'home.heroLeadMobile':      { fr: 'Scanne un produit : score, additifs, prix moyens et meilleures alternatives, en 3 secondes.', ary: 'صكاني منتوج: النقطة، الإضافات، الأثمنة المتوسطة وأحسن البدائل، ف 3 ثواني.' },
   'home.heroLeadDesktop':     { fr: 'Score, additifs, prix moyens par enseigne et meilleures alternatives, pour les produits vendus au Maroc.', ary: 'النقطة، الإضافات، الثمن المتوسط ف كل محل وأحسن البدائل، للمنتوجات اللي كتباع فالمغرب.' },
   'home.heroImgAlt':          { fr: 'Panier du marché : tomates, citrons, menthe et khobz', ary: 'قفة السوق: طماطم، حامض، نعناع وخبز' },
   'home.naanaaAlt':           { fr: 'Naânaa, la mascotte de Bayen', ary: 'نعناعة، الماسكوت ديال باين' },
@@ -114,13 +114,13 @@ export const refonte1 = {
   'scan.sugarsPer100':        { fr: '{n} g de sucres / 100 g', ary: '{n} g ديال السكر / 100 g' },
   'scan.seeProduct':          { fr: 'Voir la fiche', ary: 'شوف البطاقة' },
   'scan.better':              { fr: 'Mieux :', ary: 'أحسن:' },
-  'scan.burst':               { fr: 'Scan en rafale : enchaîne les produits, on garde la liste.', ary: 'سكان ورا سكان: دوّز المنتوجات وحدة بوحدة، واللائحة كتبقى محفوظة.' },
+  'scan.burst':               { fr: 'Scan en rafale : enchaîne les produits, on garde la liste.', ary: 'صكان ورا صكان: دوّز المنتوجات وحدة بوحدة، واللائحة كتبقى محفوظة.' },
   'scan.starting':            { fr: 'Activation de la caméra...', ary: 'كنشعلو الكاميرا...' },
   'scan.denied':              { fr: 'Accès caméra refusé. Autorisez dans les paramètres du navigateur.', ary: 'الكاميرا ممنوعة. سمح ليها من الإعدادات ديال المتصفح.' },
   'scan.noCamera':            { fr: 'Aucune caméra détectée.', ary: 'ما لقينا حتى كاميرا.' },
   'scan.cameraError':         { fr: 'Erreur caméra :', ary: 'مشكل فالكاميرا:' },
   'scan.unknownError':        { fr: 'inconnue', ary: 'ما معروفش' },
-  'scan.close':               { fr: 'Fermer le scanner', ary: 'سدّ السكانير' },
+  'scan.close':               { fr: 'Fermer le scanner', ary: 'سدّ الصكانير' },
   'scan.aim':                 { fr: 'Vise le code-barres', ary: 'وجّه على الباركود' },
   'scan.torchOn':             { fr: 'Allumer la lampe', ary: 'شعل الضو' },
   'scan.torchOff':            { fr: 'Éteindre la lampe', ary: 'طفي الضو' },
@@ -130,7 +130,7 @@ export const refonte1 = {
   'search.sortLabel':         { fr: 'Trier :', ary: 'رتّب:' },
   // Bulle de Naânaa « produit absent » (recherche, catégorie, marque)
   'search.naanaaMissing':     { fr: "Ton produit n'y est pas ?", ary: 'المنتوج ديالك ما كاينش؟' },
-  'search.naanaaScan':        { fr: 'Scanne-le', ary: 'سكانيه' },
+  'search.naanaaScan':        { fr: 'Scanne-le', ary: 'صكانيه' },
   'search.naanaaAdd':         { fr: ", on l'ajoute avec toi.", ary: '، ونزيدوه معاك.' },
 
   // ── Catégorie / marque ──────────────────────────────────────
