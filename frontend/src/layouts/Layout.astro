@@ -102,7 +102,7 @@ const SCAN_ICON = '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v
         var cap = window.Capacitor;
         if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
         var root = document.documentElement;
-        root.setAttribute('data-app', 'ios');
+        root.setAttribute('data-app', cap.getPlatform ? cap.getPlatform() : 'ios');
         // l'accueil de l'app regroupe toutes les fonctions (pages/app.astro) au lieu de l'accueil du site
         if (location.pathname === '/') { location.replace('/app/' + location.search); return; }
         // écran d'ouverture (Naânaa qui danse) : une fois par lancement, prend le relais de l'écran natif ;
