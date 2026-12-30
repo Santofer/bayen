@@ -10,7 +10,8 @@ struct CapacitorApp: App {
             CapacitorView()
                 .ignoresSafeArea()
                 .onOpenURL { url in
-                    SceneDelegateProxy.shared.handle(openURL: url)
+                    guard let destination = ScanRoute.destination(for: url) else { return }
+                    SceneDelegateProxy.shared.handle(openURL: destination)
                 }
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     SceneDelegateProxy.shared.handle(userActivity: activity)
