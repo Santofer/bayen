@@ -2,14 +2,17 @@
   "name": "bayen-mobile",
   "private": true,
   "version": "1.1.0",
-  "description": "Application iOS de Bayen (Capacitor) : bayen.ma dans une coquille native, scanner de code-barres natif",
+  "description": "Bayen pour iOS et Android (Capacitor), avec scanner de code-barres natif",
   "license": "AGPL-3.0-only",
   "scripts": {
     "sync": "cap sync ios",
-    "open": "cap open ios"
+    "open": "cap open ios",
+    "sync:android": "cap sync android",
+    "test:android": "node --test android.test.mjs"
   },
   "dependencies": {
-    "@capacitor-community/in-app-review": "^8.0.0",
+    "@capacitor-community/in-app-review": "^9.0.0",
+    "@capacitor/android": "^9.1.1",
     "@capacitor/app": "^9.0.2",
     "@capacitor/barcode-scanner": "^4.0.1",
     "@capacitor/core": "^9.1.1",

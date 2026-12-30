@@ -1,6 +1,6 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
-// L'app iOS affiche le site en production : chaque déploiement de bayen.ma met l'app à jour,
+// Chaque app affiche le site en production : chaque déploiement de bayen.ma met l'app à jour,
 // sans repasser par l'App Store. Les fonctions natives (scanner…) passent par les plugins.
 const config: CapacitorConfig = {
   appId: 'ma.bayen.app',
