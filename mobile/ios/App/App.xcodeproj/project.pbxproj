@@ -14,14 +14,47 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		88C90D5124C5939EBEDB8806 /* ScanIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34F76B7E7C5E3375E723AB6D /* ScanIntent.swift */; };
+		9079E7A6D4EAFD20E841FB82 /* ScannerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773B5ADEE684CFE5954B9095 /* ScannerWidget.swift */; };
 		9575E845302683A8004C1ED7 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E844302683A6004C1ED7 /* App.swift */; };
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
+		A98E76390E3DE6F0A76578C3 /* ScanRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3498C60E555B8DC0F0C62C14 /* ScanRoute.swift */; };
 		B4E1C0DE00000000000000A2 /* Icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B4E1C0DE00000000000000A1 /* Icon.icon */; };
+		C22858910E4C0642EBDD3FF0 /* ScannerWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 65791F3914FE7B3A1967E0A0 /* ScannerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D01F6E0A9A431D907D8BB202 /* ScanRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3498C60E555B8DC0F0C62C14 /* ScanRoute.swift */; };
+		EA02E4D80703002D345C73F4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 03534D9A2F9FCE86E1250E3F /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		B7657C32A17879EC52D3FA48 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD619166904C80DBD40A8374;
+			remoteInfo = ScannerWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9811D58147196F84E834264F /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C22858910E4C0642EBDD3FF0 /* ScannerWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		03534D9A2F9FCE86E1250E3F /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
+		3498C60E555B8DC0F0C62C14 /* ScanRoute.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScanRoute.swift; sourceTree = "<group>"; };
+		34F76B7E7C5E3375E723AB6D /* ScanIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScanIntent.swift; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		504EC3071FED79650016851F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -29,9 +62,12 @@
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		65791F3914FE7B3A1967E0A0 /* ScannerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ScannerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		773B5ADEE684CFE5954B9095 /* ScannerWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScannerWidget.swift; sourceTree = "<group>"; };
 		9575E844302683A6004C1ED7 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		9A88FF0982C7B6C217E46A4E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B4E1C0DE00000000000000A1 /* Icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Icon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -44,6 +80,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		ACD83691FCC355C87CA5EEB6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA02E4D80703002D345C73F4 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -52,6 +96,8 @@
 			children = (
 				504EC3061FED79650016851F /* App */,
 				504EC3051FED79650016851F /* Products */,
+				8567447737118F8CF4AE5A57 /* Frameworks */,
+				FD59167F63BF488AC55EB1B7 /* ScannerWidget */,
 			);
 			sourceTree = "<group>";
 		};
@@ -59,6 +105,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				65791F3914FE7B3A1967E0A0 /* ScannerWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -77,8 +124,36 @@
 				504EC3131FED79650016851F /* Info.plist */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
+				3498C60E555B8DC0F0C62C14 /* ScanRoute.swift */,
+				34F76B7E7C5E3375E723AB6D /* ScanIntent.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		5CCD3F07CFF2E864656E93B4 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				03534D9A2F9FCE86E1250E3F /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		8567447737118F8CF4AE5A57 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				5CCD3F07CFF2E864656E93B4 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		FD59167F63BF488AC55EB1B7 /* ScannerWidget */ = {
+			isa = PBXGroup;
+			children = (
+				9A88FF0982C7B6C217E46A4E /* Info.plist */,
+				773B5ADEE684CFE5954B9095 /* ScannerWidget.swift */,
+			);
+			name = ScannerWidget;
+			path = ScannerWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -91,10 +166,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				9811D58147196F84E834264F /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				CC7C5B9325A1FA1658DB1114 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -103,6 +180,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		AD619166904C80DBD40A8374 /* ScannerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 80A72D9763F2BB6C17AEB435 /* Build configuration list for PBXNativeTarget "ScannerWidget" */;
+			buildPhases = (
+				1461C203A9742DB36B66CCE6 /* Sources */,
+				ACD83691FCC355C87CA5EEB6 /* Frameworks */,
+				AC6A6E29CF0E8CA6355EFB5E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScannerWidget;
+			productName = ScannerWidget;
+			productReference = 65791F3914FE7B3A1967E0A0 /* ScannerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -137,6 +231,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				AD619166904C80DBD40A8374 /* ScannerWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -155,9 +250,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AC6A6E29CF0E8CA6355EFB5E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1461C203A9742DB36B66CCE6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D01F6E0A9A431D907D8BB202 /* ScanRoute.swift in Sources */,
+				9079E7A6D4EAFD20E841FB82 /* ScannerWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3001FED79650016851F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -166,10 +277,21 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
+				A98E76390E3DE6F0A76578C3 /* ScanRoute.swift in Sources */,
+				88C90D5124C5939EBEDB8806 /* ScanIntent.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CC7C5B9325A1FA1658DB1114 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ScannerWidget;
+			target = AD619166904C80DBD40A8374 /* ScannerWidget */;
+			targetProxy = B7657C32A17879EC52D3FA48 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
@@ -183,6 +305,61 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		222F97976EE8DCCF9680FA50 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = 29LGF597H5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ScannerWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bayen Scanner";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = ma.bayen.app.ScannerWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4D0F401B74FB9D471A261ADE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = 29LGF597H5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ScannerWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bayen Scanner";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = ma.bayen.app.ScannerWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -355,6 +532,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		80A72D9763F2BB6C17AEB435 /* Build configuration list for PBXNativeTarget "ScannerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				222F97976EE8DCCF9680FA50 /* Release */,
+				4D0F401B74FB9D471A261ADE /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
